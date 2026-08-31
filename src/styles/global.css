@@ -1375,14 +1375,6 @@
     font-size: 0.78rem;
   }
 
-  .form-honeypot {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
   .form-status-area {
     min-height: 4.5rem;
     margin-top: 1.25rem;

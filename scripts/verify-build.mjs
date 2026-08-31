@@ -59,8 +59,6 @@ const contactPath = join(dist, 'contact/index.html');
 if (existsSync(contactPath)) {
   const contactHtml = readFileSync(contactPath, 'utf8');
   const requiredContactMarkup = [
-    'jessemeekins@me.com',
-    'mailto:jessemeekins@me.com',
     'https://github.com/jessemeekins',
     'action="https://formspree.io/f/mkjnjnpz"',
     'method="POST"',
@@ -79,7 +77,6 @@ if (existsSync(contactPath)) {
     'for="contact-message"',
     'name="message"',
     'name="subject"',
-    'name="_gotcha"',
     'data-form-success',
     'role="status"',
     'aria-live="polite"',
@@ -111,6 +108,8 @@ if (existsSync(contactPath)) {
   }
 
   for (const unapprovedContact of [
+    'mailto:',
+    '_gotcha',
     'tel:',
     'linkedin.com',
     'value="Project or product idea"',
@@ -119,6 +118,39 @@ if (existsSync(contactPath)) {
     if (contactHtml.toLowerCase().includes(unapprovedContact)) {
       failures.push(
         `contact/index.html includes an unapproved contact method: ${unapprovedContact}`,
+      );
+    }
+  }
+}
+
+const generatedTextExtensions = new Set([
+  '.css',
+  '.html',
+  '.js',
+  '.json',
+  '.svg',
+  '.txt',
+  '.webmanifest',
+  '.xml',
+]);
+const generatedTextFiles = existsSync(dist)
+  ? walk(dist).filter((file) => generatedTextExtensions.has(extname(file)))
+  : [];
+const forbiddenGeneratedValues = [
+  {
+    label: 'public email address',
+    value: ['jessemeekins', 'me.com'].join('@'),
+  },
+  { label: 'email link', value: 'mailto:' },
+  { label: 'removed honeypot field', value: '_gotcha' },
+];
+
+for (const file of generatedTextFiles) {
+  const content = readFileSync(file, 'utf8').toLowerCase();
+  for (const forbidden of forbiddenGeneratedValues) {
+    if (content.includes(forbidden.value.toLowerCase())) {
+      failures.push(
+        `${relative(dist, file)} includes forbidden ${forbidden.label}`,
       );
     }
   }

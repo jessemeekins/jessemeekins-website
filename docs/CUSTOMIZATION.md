@@ -11,7 +11,7 @@ Edit `src/config/site.ts`:
 - `description`
 - `biography`
 - `siteUrl`
-- optional `location`, `email`, and `availability`
+- optional `location` and `availability`
 - centralized `copy.home`, `copy.cta`, and `copy.footer` language
 
 Leave an optional string empty to hide its interface. Do not use visible placeholder content on the public site.
@@ -88,7 +88,6 @@ The button remains hidden while `resumePath` is empty.
 
 Add only approved public details in `src/config/site.ts`:
 
-- `email`
 - `location`
 - `availability`
 - `social`
@@ -97,7 +96,9 @@ Add only approved public details in `src/config/site.ts`:
 
 Social entries require a label and full HTTPS URL. The current public GitHub URL is stored in `social`, so the header/footer link data and Contact page use the same source.
 
-The contact form submits directly to Formspree. Its endpoint is public configuration—not a secret—and no API key is required in this repository. Keep the endpoint in the exact `https://formspree.io/f/<form-id>` format. Set `features.contactForm` to `false`, clear the endpoint, or provide an invalid endpoint to hide the form cleanly while keeping email and GitHub available.
+The contact form submits directly to Formspree. Its endpoint is public configuration—not a secret—and no API key is required in this repository. The destination email is configured privately in Formspree; no public email address is stored in the website configuration. Keep the endpoint in the exact `https://formspree.io/f/<form-id>` format. Set `features.contactForm` to `false`, clear the endpoint, or provide an invalid endpoint to hide the form cleanly while keeping GitHub available.
+
+The `_gotcha` honeypot was removed after browser autofill caused a legitimate submission to be rejected as spam. Continue relying on Formspree’s built-in filtering. CAPTCHA or Cloudflare Turnstile may be evaluated later only if actual spam becomes a problem.
 
 Before publishing a changed endpoint, make no more than one clearly labeled test submission. Confirm that Formspree accepts it, that the recipient inbox receives it, and that name, email, topic, message, and the fixed subject arrive correctly. Never place credentials or sensitive information in a test message.
 
@@ -115,7 +116,7 @@ When changing domains:
 
 ## 10. Feature flags
 
-`src/config/site.ts` provides flags for the theme toggle, project filters, and contact form. Turning a flag off removes the matching control while preserving the underlying content or direct-contact fallback.
+`src/config/site.ts` provides flags for the theme toggle, project filters, and contact form. Turning a flag off removes the matching control while preserving the underlying content or GitHub fallback.
 
 ## Final verification
 

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkButton from '../components/LinkButton.astro';
 import { siteConfig } from '../config/site';
-import { isContactFormEnabled } from '../lib/contact';
+import { contactFormMessages, isContactFormEnabled } from '../lib/contact';
 
 const githubLink = siteConfig.social.find((link) => link.label === 'GitHub');
 const formEnabled = isContactFormEnabled(
@@ -23,7 +23,7 @@ const formEnabled = isContactFormEnabled(
       </div>
       <p class="page-hero__lede">
         Interested in a project, an idea, or something you saw on this site?
-        Send me a message or contact me directly by email.
+        Send me a message using the form below.
       </p>
     </div>
   </section>
@@ -36,28 +36,16 @@ const formEnabled = isContactFormEnabled(
         !formEnabled && 'contact-layout--single',
       ]}
     >
-      <aside class="contact-sidebar" aria-label="Direct contact options">
+      <aside
+        class="contact-sidebar"
+        aria-label="Professional interests and GitHub"
+      >
         <div class="contact-panel">
-          <p class="eyebrow">Direct contact</p>
-          <h2>Connect with me</h2>
-          <p>
-            Email is the best starting point for a project or professional
-            conversation.
-          </p>
+          <p class="eyebrow">GitHub</p>
+          <h2>View my work</h2>
+          <p>Browse the projects and code I share publicly.</p>
 
           <dl class="contact-details">
-            {
-              siteConfig.email && (
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href={`mailto:${siteConfig.email}`}>
-                      {siteConfig.email}
-                    </a>
-                  </dd>
-                </div>
-              )
-            }
             {
               githubLink && (
                 <div>
@@ -74,13 +62,6 @@ const formEnabled = isContactFormEnabled(
           </dl>
 
           <div class="contact-actions">
-            {
-              siteConfig.email && (
-                <LinkButton href={`mailto:${siteConfig.email}`}>
-                  Email me
-                </LinkButton>
-              )
-            }
             {
               githubLink && (
                 <LinkButton href={githubLink.href} variant="secondary" external>
@@ -225,17 +206,6 @@ const formEnabled = isContactFormEnabled(
                 value={siteConfig.contactFormSubject}
               />
 
-              <div class="form-honeypot" aria-hidden="true">
-                <label for="contact-company">Leave this field empty</label>
-                <input
-                  id="contact-company"
-                  name="_gotcha"
-                  type="text"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
-              </div>
-
               <div class="form-status-area">
                 <div
                   class="form-status form-status--success"
@@ -246,8 +216,7 @@ const formEnabled = isContactFormEnabled(
                   hidden
                 >
                   <span aria-hidden="true">✓</span>
-                  Thanks—your message was sent. I’ll review it and respond by
-                  email.
+                  {contactFormMessages.success}
                 </div>
 
                 <div
@@ -259,10 +228,8 @@ const formEnabled = isContactFormEnabled(
                 >
                   <span aria-hidden="true">!</span>
                   <span data-form-error-message>
-                    I couldn’t send your message right now. Please try again or
-                    email me directly at
-                  </span>{' '}
-                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+                    {contactFormMessages.error}
+                  </span>
                 </div>
               </div>
 
@@ -295,6 +262,8 @@ const formEnabled = isContactFormEnabled(
 </BaseLayout>
 
 <script>
+  import { contactFormMessages as messages } from '../lib/contact';
+
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 
   if (form) {
@@ -395,9 +364,7 @@ const formEnabled = isContactFormEnabled(
 
         if (!response.ok) {
           showError(
-            response.status === 429
-              ? 'I’m receiving several messages right now. Please wait a moment, try again, or email me directly at'
-              : 'I couldn’t send your message right now. Please try again or email me directly at',
+            response.status === 429 ? messages.rateLimit : messages.error,
           );
           return;
         }
@@ -408,9 +375,7 @@ const formEnabled = isContactFormEnabled(
           successStatus.focus();
         }
       } catch {
-        showError(
-          'I couldn’t send your message right now. Please try again or email me directly at',
-        );
+        showError(messages.error);
       } finally {
         isSubmitting = false;
         submitButton.disabled = false;

@@ -108,13 +108,15 @@ Add `jessemeekins.com` in Render and confirm that Render adds the corresponding 
 ## Security and privacy
 
 - The site has no authentication, database, cookies, analytics, or trackers.
-- Contact submissions are sent directly to Formspree using the public endpoint in `src/config/site.ts`; no API key or other secret belongs in the repository.
-- The contact form includes a hidden `_gotcha` honeypot, a fixed subject, native browser validation, and a direct email fallback. Do not include sensitive information in a test submission.
+- Contact submissions are sent directly to Formspree using the public endpoint in `src/config/site.ts`; the destination email is configured privately in Formspree, and no API key or other secret belongs in the repository.
+- No public email address is stored in the site configuration. The form retains its visitor `email` field so replies can be sent to the address each visitor provides.
+- The contact form uses a fixed subject and native browser validation. Its `_gotcha` honeypot was removed after causing a legitimate false positive; the site continues to rely on Formspree’s built-in filtering.
+- CAPTCHA or Cloudflare Turnstile may be evaluated later only if actual spam becomes a problem.
 - `.env` files are ignored. No environment variables are currently required, so an `.env.example` is intentionally omitted.
 - Never commit tokens, credentials, private repository URLs, home addresses, private phone numbers, unapproved email addresses, or sensitive employer information.
 - External links opened in new tabs receive `noopener noreferrer`.
 
-To disable the form while retaining direct contact options, set `features.contactForm` to `false`. The form also stays hidden if `contactFormEndpoint` is empty or is not a valid Formspree form URL.
+To disable the form while retaining the GitHub contact option, set `features.contactForm` to `false`. The form also stays hidden if `contactFormEndpoint` is empty or is not a valid Formspree form URL.
 
 ## License and reuse
 

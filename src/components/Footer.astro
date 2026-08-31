@@ -31,11 +31,6 @@ import SocialLinks from './SocialLinks.astro';
     </nav>
     <div class="site-footer__contact">
       <SocialLinks links={siteConfig.social} />
-      {
-        siteConfig.email && (
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-        )
-      }
     </div>
   </div>
   <div class="container site-footer__base">

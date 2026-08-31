@@ -16,7 +16,6 @@ export interface SiteConfig {
   biography: string;
   siteUrl: string;
   location?: string;
-  email?: string;
   contactFormEndpoint?: string;
   contactFormSubject: string;
   availability?: string;
@@ -61,7 +60,6 @@ export const siteConfig: SiteConfig = {
     'I combine project management, systems analysis, operational leadership, and hands-on software development to build practical tools and explore useful product ideas.',
   siteUrl: 'https://jessemeekins.com',
   location: '',
-  email: 'jessemeekins@me.com',
   contactFormEndpoint: 'https://formspree.io/f/mkjnjnpz',
   contactFormSubject: 'New message from jessemeekins.com',
   availability: '',

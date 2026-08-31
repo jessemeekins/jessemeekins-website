@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { projects, projectCategories } from '../src/data/projects';
 import { services } from '../src/data/services';
 import { siteConfig } from '../src/config/site';
-import { isContactFormEnabled } from '../src/lib/contact';
+import { contactFormMessages, isContactFormEnabled } from '../src/lib/contact';
 
 describe('portfolio content', () => {
   it('contains every required service', () => {
@@ -40,8 +40,8 @@ describe('portfolio content', () => {
     ]);
   });
 
-  it('uses the approved public contact values', () => {
-    expect(siteConfig.email).toBe('jessemeekins@me.com');
+  it('keeps direct public email disabled while preserving approved contact values', () => {
+    expect('email' in siteConfig).toBe(false);
     expect(siteConfig.contactFormEndpoint).toBe(
       'https://formspree.io/f/mkjnjnpz',
     );
@@ -50,6 +50,15 @@ describe('portfolio content', () => {
       href: 'https://github.com/jessemeekins',
     });
     expect(siteConfig.resumePath).toBe('');
+  });
+
+  it('uses contact-form messages without a public email fallback', () => {
+    expect(contactFormMessages.success).toContain('email address you provided');
+    expect(contactFormMessages.error).toContain('try again in a few minutes');
+    expect(contactFormMessages.rateLimit).toContain('wait a few minutes');
+    expect(Object.values(contactFormMessages).join(' ')).not.toMatch(
+      /mailto:|\S+@\S+/i,
+    );
   });
 
   it('only enables the contact form with its flag and a valid Formspree endpoint', () => {
