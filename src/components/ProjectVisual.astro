@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant: 'schedule' | 'intelligence' | 'league' | 'integration';
+  title: string;
+}
+
+const { variant, title } = Astro.props;
+---
+
+<div
+  class:list={['project-visual', `project-visual--${variant}`]}
+  role="img"
+  aria-label={`${title} abstract system visualization`}
+>
+  <div class="project-visual__grid" aria-hidden="true"></div>
+  <div class="project-visual__label" aria-hidden="true">
+    {variant.slice(0, 3).toUpperCase()}
+  </div>
+  <div
+    class="project-visual__node project-visual__node--one"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="project-visual__node project-visual__node--two"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="project-visual__node project-visual__node--three"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="project-visual__line" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import LinkButton from '../components/LinkButton.astro';
+import { services } from '../data/services';
+import { projects } from '../data/projects';
+
+const featuredProjects = projects
+  .filter((project) => project.featured)
+  .slice(0, 3);
+const process = [
+  {
+    title: 'Discover',
+    text: 'Understand the operation, people, constraints, and decisions behind the request.',
+  },
+  {
+    title: 'Define',
+    text: 'Turn the problem into shared requirements, priorities, risks, and measures of success.',
+  },
+  {
+    title: 'Design',
+    text: 'Shape a practical workflow and technical approach before unnecessary complexity appears.',
+  },
+  {
+    title: 'Deliver',
+    text: 'Build, validate, document, and leave the system ready for responsible ownership.',
+  },
+];
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section
+    class="section section--surface"
+    aria-labelledby="capabilities-title"
+  >
+    <div class="container">
+      <SectionHeading
+        eyebrow="Capabilities"
+        title="One perspective across the full delivery system."
+        description="Good technology work begins before the tools. It connects operational context, clear decisions, disciplined delivery, and usable documentation."
+      />
+      <div class="service-grid">
+        {
+          services
+            .slice(0, 6)
+            .map((service) => <ServiceCard service={service} />)
+        }
+      </div>
+      <div class="button-group">
+        <LinkButton href="/services/" variant="text"
+          >Explore all services</LinkButton
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Selected work"
+        title="Projects shaped around real decisions."
+        description="Selected application, analytics, and operations concepts—presented carefully as work in progress where outcomes have not yet been verified."
+      />
+      <div class="project-grid">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <div class="button-group">
+        <LinkButton href="/projects/" variant="secondary"
+          >View the complete portfolio</LinkButton
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="process-title">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Working method"
+        title="A disciplined path from ambiguity to action."
+        description="The method stays intentionally simple: build shared understanding early, make tradeoffs visible, and keep delivery connected to the original need."
+      />
+      <div class="process-grid">
+        {
+          process.map((step, index) => (
+            <article class="process-step">
+              <span class="process-step__number">0{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</BaseLayout>

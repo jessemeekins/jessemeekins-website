@@ -1,0 +1,43 @@
+---
+import type { Project } from '../data/projects';
+import ProjectVisual from './ProjectVisual.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article
+  class="project-card"
+  data-project-card
+  data-category={project.category}
+>
+  <a
+    class="project-card__visual-link"
+    href={`/projects/${project.slug}/`}
+    aria-label={`View ${project.title} case study`}
+  >
+    <ProjectVisual variant={project.visual} title={project.title} />
+  </a>
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span>{project.category}</span>
+      <StatusBadge status={project.status} />
+    </div>
+    <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
+    <p>{project.shortDescription}</p>
+    <ul class="tag-list" aria-label="Technologies">
+      {
+        project.technologies
+          .slice(0, 3)
+          .map((technology) => <li>{technology}</li>)
+      }
+    </ul>
+    <a class="text-link" href={`/projects/${project.slug}/`}
+      >Read case study <span aria-hidden="true">→</span></a
+    >
+  </div>
+</article>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="Services"
+  description="Project management, systems analysis, software development, integration, process improvement, and technical documentation services."
+>
+  <section class="page-hero">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h1>Practical support for complex delivery.</h1>
+      </div>
+      <p class="page-hero__lede">
+        Services are framed around the outcome a team needs: aligned work, clear
+        requirements, appropriate software, reliable integration, stronger
+        processes, and knowledge that lasts.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Capabilities"
+        title="Engagements can begin with a project, a process, or a question."
+        description="Scope is shaped around the current operating context. Pricing is intentionally not published in this first milestone."
+      />
+      <div class="service-grid">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container prose-grid">
+      <p class="prose-grid__aside">How the work fits</p>
+      <div class="prose-grid__content">
+        <p class="lead">
+          These services are strongest when they operate as one connected
+          delivery system.
+        </p>
+        <p>
+          A software request may reveal a workflow problem. An integration may
+          need stronger requirements. A project plan may depend on decisions
+          that have not been documented. The work follows those connections
+          while keeping scope and ownership explicit.
+        </p>
+        <ul class="value-list">
+          <li>Focused discovery and current-state review</li>
+          <li>Requirements and acceptance criteria</li>
+          <li>Delivery plans and decision records</li>
+          <li>Implementation and handoff documentation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction title="Start with the problem—not a predetermined tool." />
+</BaseLayout>

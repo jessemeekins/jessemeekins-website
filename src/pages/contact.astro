@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkButton from '../components/LinkButton.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Jesse Meekins about project management, systems analysis, software, integration, and process improvement work."
+>
+  <section class="page-hero">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Start with the problem you need to solve.</h1>
+      </div>
+      <p class="page-hero__lede">
+        Share the operating context, the outcome you need, and what is getting
+        in the way. A public contact method will appear here once Jesse confirms
+        it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-panel">
+        <h2>Contact details</h2>
+        {
+          siteConfig.email ? (
+            <>
+              <p>
+                Email is the best starting point for a new project or
+                professional conversation.
+              </p>
+              <LinkButton href={`mailto:${siteConfig.email}`}>
+                Email Jesse
+              </LinkButton>
+            </>
+          ) : (
+            <p class="empty-note">
+              A public email address has not yet been approved. Add it in the
+              central site configuration when ready.
+            </p>
+          )
+        }
+        {
+          siteConfig.social.length > 0 && (
+            <SocialLinks links={siteConfig.social} />
+          )
+        }
+      </div>
+
+      <div class="contact-panel">
+        <h2>Useful first details</h2>
+        <p>A productive introduction usually includes:</p>
+        <ul class="value-list">
+          <li>The operational need</li>
+          <li>The people affected</li>
+          <li>The current tools or process</li>
+          <li>The decision or timeline ahead</li>
+        </ul>
+        {
+          siteConfig.location && (
+            <p>
+              <strong>Location:</strong> {siteConfig.location}
+            </p>
+          )
+        }
+        {
+          siteConfig.availability && (
+            <p>
+              <strong>Availability:</strong> {siteConfig.availability}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

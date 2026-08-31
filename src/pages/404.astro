@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkButton from '../components/LinkButton.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The requested page could not be found."
+>
+  <section class="not-found section">
+    <div class="container">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1>This route reached a dead end.</h1>
+      <p>
+        The page may have moved, or the address may be incomplete. The main site
+        is one clear step away.
+      </p>
+      <LinkButton href="/">Return home</LinkButton>
+    </div>
+  </section>
+</BaseLayout>

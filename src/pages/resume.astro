@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkButton from '../components/LinkButton.astro';
+import { siteConfig } from '../config/site';
+import { resume } from '../data/resume';
+import { getProjectBySlug } from '../data/projects';
+
+const selectedProjects = resume.selectedProjectSlugs
+  .map(getProjectBySlug)
+  .filter((project) => project !== undefined);
+---
+
+<BaseLayout
+  title="Résumé"
+  description="Professional résumé for Jesse Meekins, spanning project management, systems analysis, leadership, integration, and software development."
+>
+  <section class="page-hero">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="eyebrow">Résumé</p>
+        <h1>Leadership, systems, and delivery.</h1>
+      </div>
+      <div>
+        <p class="page-hero__lede">{resume.summary}</p>
+        {
+          siteConfig.resumePath && (
+            <div class="button-group">
+              <LinkButton href={siteConfig.resumePath}>
+                Download résumé
+              </LinkButton>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container resume-layout">
+      <aside class="resume-sidebar" aria-label="Résumé overview">
+        <section>
+          <h2>Core competencies</h2>
+          <ul class="resume-list">
+            {resume.competencies.map((competency) => <li>{competency}</li>)}
+          </ul>
+        </section>
+        {
+          resume.education.length > 0 && (
+            <section>
+              <h2>Education</h2>
+              <ul class="resume-list">
+                {resume.education.map((entry) => (
+                  <li>
+                    <strong>{entry.credential}</strong>
+                    <br />
+                    {entry.institution}
+                    {entry.period && (
+                      <>
+                        <br />
+                        {entry.period}
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          resume.certifications.length > 0 && (
+            <section>
+              <h2>Certifications</h2>
+              <ul class="resume-list">
+                {resume.certifications.map((certification) => (
+                  <li>{certification}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </aside>
+
+      <div>
+        <section class="resume-section">
+          <h2>Professional summary</h2>
+          <p>{resume.summary}</p>
+        </section>
+
+        {
+          resume.experience.length > 0 && (
+            <section class="resume-section">
+              <h2>Experience</h2>
+              {resume.experience.map((entry) => (
+                <article class="resume-project">
+                  <h3>{entry.role}</h3>
+                  <p>
+                    {entry.organization} · {entry.period}
+                  </p>
+                  <p>{entry.summary}</p>
+                  <ul>
+                    {entry.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </section>
+          )
+        }
+
+        <section class="resume-section">
+          <h2>Selected projects</h2>
+          {
+            selectedProjects.map((project) => (
+              <article class="resume-project">
+                <h3>
+                  <a href={`/projects/${project.slug}/`}>{project.title}</a>
+                </h3>
+                <p>{project.shortDescription}</p>
+                <p>
+                  <strong>Role:</strong> {project.role}
+                </p>
+              </article>
+            ))
+          }
+        </section>
+
+        {
+          (resume.experience.length === 0 || resume.education.length === 0) && (
+            <p class="empty-note">
+              Verified experience, education, certifications, and résumé PDF
+              will be added after Jesse’s content review.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

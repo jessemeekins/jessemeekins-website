@@ -1,0 +1,19 @@
+---
+import type { Service } from '../data/services';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="service-card">
+  <span class="service-card__number" aria-hidden="true">{service.number}</span>
+  <h3>{service.title}</h3>
+  <p>{service.description}</p>
+  <p class="service-card__value">
+    <span aria-hidden="true">→</span>
+    {service.value}
+  </p>
+</article>

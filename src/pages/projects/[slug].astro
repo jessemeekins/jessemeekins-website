@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudySection from '../../components/CaseStudySection.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import LinkButton from '../../components/LinkButton.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { projects, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const requirements = project.requirements ?? [
+  'Confirm the primary user, operating context, and success criteria.',
+  'Define the essential information and system states.',
+  'Keep the experience usable across common device sizes.',
+  'Document assumptions that require validation before production use.',
+];
+const responsibilities = project.responsibilities ?? [project.role];
+const workflow = project.workflow ?? [
+  'Discover the current state',
+  'Define the required behavior',
+  'Build and review the solution',
+  'Document decisions and next steps',
+];
+const testing = project.testing ?? [
+  'Review critical user paths and boundary conditions.',
+  'Check responsive behavior, accessibility, and content clarity.',
+  'Validate system assumptions with relevant stakeholders before production use.',
+];
+const lessons = project.lessons ?? [
+  'Solve for the operating need before selecting complexity.',
+  'Make system states and assumptions visible.',
+  'Treat validation as part of delivery, not a final ceremony.',
+];
+---
+
+<BaseLayout
+  title={project.title}
+  description={project.shortDescription}
+  type="article"
+>
+  <article>
+    <header class="case-hero">
+      <div class="container">
+        <div class="case-hero__meta">
+          <a class="text-link" href="/projects/">← All projects</a>
+          <StatusBadge status={project.status} />
+        </div>
+        <h1>{project.title}</h1>
+        <p class="case-hero__description">{project.shortDescription}</p>
+        <dl class="case-hero__facts">
+          <div><dt>Category</dt><dd>{project.category}</dd></div>
+          <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <div>
+            <dt>Technology focus</dt><dd>{project.technologies.join(' · ')}</dd>
+          </div>
+        </dl>
+        <div class="case-visual-wrap">
+          <ProjectVisual variant={project.visual} title={project.title} />
+        </div>
+      </div>
+    </header>
+
+    <div class="container case-study">
+      <CaseStudySection number="01" title="Overview">
+        <p>{project.shortDescription}</p>
+        <p>
+          This portfolio entry describes the current project direction without
+          claiming unverified production adoption, commercial results, or client
+          relationships.
+        </p>
+      </CaseStudySection>
+
+      <CaseStudySection number="02" title="Problem">
+        <p>{project.problem}</p>
+      </CaseStudySection>
+
+      <CaseStudySection number="03" title="Requirements">
+        <ul>{requirements.map((requirement) => <li>{requirement}</li>)}</ul>
+      </CaseStudySection>
+
+      <CaseStudySection number="04" title="Role & responsibilities">
+        <ul>
+          {responsibilities.map((responsibility) => <li>{responsibility}</li>)}
+        </ul>
+      </CaseStudySection>
+
+      <CaseStudySection number="05" title="Solution approach">
+        <p>{project.approach}</p>
+      </CaseStudySection>
+
+      <CaseStudySection number="06" title="Architecture & workflow">
+        <ol class="workflow-list">{workflow.map((step) => <li>{step}</li>)}</ol>
+      </CaseStudySection>
+
+      <CaseStudySection number="07" title="Major capabilities">
+        <ul>
+          {project.capabilities.map((capability) => <li>{capability}</li>)}
+        </ul>
+      </CaseStudySection>
+
+      <CaseStudySection number="08" title="Quality & testing">
+        <ul>{testing.map((item) => <li>{item}</li>)}</ul>
+      </CaseStudySection>
+
+      <CaseStudySection number="09" title="Results">
+        <p>{project.outcome}</p>
+      </CaseStudySection>
+
+      <CaseStudySection number="10" title="Lessons learned">
+        <ul>{lessons.map((lesson) => <li>{lesson}</li>)}</ul>
+      </CaseStudySection>
+
+      {
+        (project.repositoryUrl || project.liveUrl) && (
+          <CaseStudySection number="11" title="Links">
+            <div class="button-group">
+              {project.repositoryUrl && (
+                <LinkButton href={project.repositoryUrl}>
+                  View repository
+                </LinkButton>
+              )}
+              {project.liveUrl && (
+                <LinkButton href={project.liveUrl} variant="secondary">
+                  View live project
+                </LinkButton>
+              )}
+            </div>
+          </CaseStudySection>
+        )
+      }
+    </div>
+  </article>
+
+  <CallToAction
+    title="Need help turning an operational problem into a workable system?"
+  />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import LinkButton from './LinkButton.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  eyebrow = 'Build the next system well',
+  title = 'Have a complex project that needs clarity?',
+  description = 'Start with the operational reality. From there, we can shape the requirements, plan the work, and build a practical path forward.',
+} = Astro.props;
+---
+
+<section class="cta section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta__panel">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 id="cta-title">{title}</h2>
+      </div>
+      <div>
+        <p>{description}</p>
+        <LinkButton href="/contact/">Start a conversation</LinkButton>
+      </div>
+    </div>
+  </div>
+</section>

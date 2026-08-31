@@ -1,0 +1,118 @@
+# Customization guide
+
+This project keeps personal and portfolio content in typed configuration files. Most customization does not require editing page templates.
+
+## 1. Profile information
+
+Edit `src/config/site.ts`:
+
+- `name` and `shortName`
+- `title`
+- `description`
+- `biography`
+- `siteUrl`
+- optional `location`, `email`, and `availability`
+
+Leave an optional string empty to hide its interface. Do not use visible placeholder content on the public site.
+
+## 2. Branding and theme
+
+The shared color values live near the top of `src/styles/global.css` under `@layer tokens`. Update the light and dark values together, then verify contrast in both modes.
+
+The exported `theme` object in `src/config/site.ts` documents the primary customizable colors for reuse by future tooling. Keep it aligned with the CSS custom properties.
+
+Replace these public assets when changing the identity:
+
+- `public/favicon.svg`
+- `public/og.png`
+- `public/site.webmanifest`
+
+Update `seo.defaultImage` and `seo.imageAlt` in `src/config/site.ts` if the social-preview path or description changes.
+
+## 3. Navigation
+
+Change the `navigation` array in `src/config/site.ts`. The header, mobile navigation, and footer all use this source. Use root-relative paths ending in `/` for site pages.
+
+If a page is removed, remove its navigation entry and confirm that no other page links to it.
+
+## 4. Services
+
+Edit `src/data/services.ts`. Each entry includes:
+
+- a display number
+- title
+- practical description
+- client value statement
+
+Cards are generated automatically on the home and services pages.
+
+## 5. Projects
+
+Edit `src/data/projects.ts`. Each project supports:
+
+- title and URL-safe slug
+- short description
+- category and status
+- role and technology summary
+- problem, approach, capabilities, and outcome
+- optional repository and live-site URLs
+- featured flag
+- visual identifier
+- optional expanded requirements, responsibilities, workflow, testing, and lessons
+
+Missing repository and live-site values are hidden automatically. Never add a fabricated URL or claim.
+
+## 6. Case studies
+
+Every project in `src/data/projects.ts` automatically generates a route at `/projects/<slug>/` using `src/pages/projects/[slug].astro`.
+
+For a detailed case study, populate the optional arrays. When an optional case-study array is absent, the template uses cautious general guidance so the layout remains complete. Replace that guidance with verified project-specific content before promoting a case study as final.
+
+## 7. Résumé
+
+Edit `src/data/resume.ts` to add verified experience, education, certifications, and selected-project slugs.
+
+To enable the download button:
+
+1. Add the approved PDF under `public/`, such as `public/jesse-meekins-resume.pdf`.
+2. Set `resumePath` in `src/config/site.ts` to `/jesse-meekins-resume.pdf`.
+3. Verify the link and confirm the document contains no private contact details.
+
+The button remains hidden while `resumePath` is empty.
+
+## 8. Contact methods
+
+Add only approved public details in `src/config/site.ts`:
+
+- `email`
+- `location`
+- `availability`
+- `social`
+
+Social entries require a label and full HTTPS URL. The site intentionally has no nonfunctional form.
+
+## 9. SEO
+
+Global defaults live in `src/config/site.ts`, and page-specific titles and descriptions are passed to `src/layouts/BaseLayout.astro`.
+
+When changing domains:
+
+1. Update `siteUrl` in `src/config/site.ts`.
+2. Update `site` in `astro.config.ts`.
+3. Update the Sitemap line in `public/robots.txt`.
+4. Update the custom domains in `render.yaml`.
+5. Rebuild and inspect canonical, Open Graph, X, sitemap, and structured-data output.
+
+## 10. Feature flags
+
+`src/config/site.ts` currently provides flags for the theme toggle and project filters. Turning a flag off removes the matching control while preserving the underlying content.
+
+## Final verification
+
+After any customization:
+
+```bash
+npm run validate
+```
+
+Then review the home, about, services, projects, one detailed case study, résumé, contact, and 404 pages at mobile and desktop sizes in both themes.

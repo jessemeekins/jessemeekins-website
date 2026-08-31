@@ -1,0 +1,127 @@
+---
+import { siteConfig } from '../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label={`${siteConfig.name} — home`}>
+      <span class="brand__mark" aria-hidden="true">{siteConfig.shortName}</span>
+      <span class="brand__name">{siteConfig.name}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul>
+        {
+          siteConfig.navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {siteConfig.features.themeToggle && <ThemeToggle />}
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation menu"
+        data-menu-toggle
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-navigation" data-mobile-nav hidden>
+    <nav class="container" aria-label="Mobile navigation">
+      <ul>
+        {
+          siteConfig.navigation.map((item, index) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                <span aria-hidden="true">0{index + 1}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle =
+    document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-nav]');
+
+  const focusableSelector =
+    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function setMenu(open: boolean) {
+    if (!toggle || !menu || !header) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute(
+      'aria-label',
+      open ? 'Close navigation menu' : 'Open navigation menu',
+    );
+    menu.hidden = !open;
+    header.classList.toggle('menu-is-open', open);
+    document.body.classList.toggle('nav-open', open);
+
+    if (open) {
+      menu.querySelector<HTMLElement>(focusableSelector)?.focus();
+    }
+  }
+
+  toggle?.addEventListener('click', () =>
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true'),
+  );
+
+  document.addEventListener('keydown', (event) => {
+    if (!toggle || !menu || menu.hidden) return;
+    if (event.key === 'Escape') {
+      setMenu(false);
+      toggle.focus();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [
+      toggle,
+      ...menu.querySelectorAll<HTMLElement>(focusableSelector),
+    ];
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  window
+    .matchMedia('(min-width: 901px)')
+    .addEventListener('change', (event) => {
+      if (event.matches) setMenu(false);
+    });
+</script>

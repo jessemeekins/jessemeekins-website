@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import { projects, projectCategories } from '../../data/projects';
+import { siteConfig } from '../../config/site';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Selected project-management, systems-analysis, software, AI, operations, and integration case studies by Jesse Meekins."
+>
+  <section class="page-hero">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h1>Selected systems and product work.</h1>
+      </div>
+      <p class="page-hero__lede">
+        A data-driven collection of case studies showing how operational
+        problems can become requirements, workflows, and usable technical
+        systems. Claims remain intentionally cautious until final outcomes are
+        verified.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {
+        siteConfig.features.projectFilters && (
+          <div
+            class="filter-bar"
+            role="group"
+            aria-label="Filter projects by category"
+            data-project-filters
+          >
+            <button
+              class="filter-button"
+              type="button"
+              aria-pressed="true"
+              data-filter="All"
+            >
+              All projects
+            </button>
+            {projectCategories.map((category) => (
+              <button
+                class="filter-button"
+                type="button"
+                aria-pressed="false"
+                data-filter={category}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      <p class="project-count" aria-live="polite" data-project-count>
+        {projects.length} projects shown
+      </p>
+      <div class="project-grid" style="margin-top: 1.5rem">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction
+    title="Working through a project with more questions than answers?"
+  />
+
+  <script>
+    const filterGroup = document.querySelector<HTMLElement>(
+      '[data-project-filters]',
+    );
+    const filterButtons = [
+      ...document.querySelectorAll<HTMLButtonElement>('[data-filter]'),
+    ];
+    const cards = [
+      ...document.querySelectorAll<HTMLElement>('[data-project-card]'),
+    ];
+    const count = document.querySelector<HTMLElement>('[data-project-count]');
+
+    filterGroup?.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        '[data-filter]',
+      );
+      if (!button) return;
+      const filter = button.dataset.filter;
+      let visible = 0;
+
+      filterButtons.forEach((item) =>
+        item.setAttribute('aria-pressed', String(item === button)),
+      );
+      cards.forEach((card) => {
+        const show = filter === 'All' || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (count)
+        count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
+    });
+  </script>
+</BaseLayout>

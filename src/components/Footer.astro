@@ -1,0 +1,48 @@
+---
+import { siteConfig } from '../config/site';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <a
+        class="brand brand--footer"
+        href="/"
+        aria-label={`${siteConfig.name} — home`}
+      >
+        <span class="brand__mark" aria-hidden="true"
+          >{siteConfig.shortName}</span
+        >
+        <span class="brand__name">{siteConfig.name}</span>
+      </a>
+      <p>{siteConfig.title}</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <ul class="footer-nav">
+        {
+          siteConfig.navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <SocialLinks links={siteConfig.social} />
+      {
+        siteConfig.email && (
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        )
+      }
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>
+      © {new Date().getFullYear()}
+      {siteConfig.name}. Built with care and without tracking.
+    </p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
