@@ -72,17 +72,19 @@ if (existsSync(contactPath)) {
     'type="email"',
     'for="contact-topic"',
     'name="topic"',
+    'value="General inquiry"',
     'value="Freelance project"',
     'value="Technical collaboration"',
-    'value="Project or product idea"',
     'value="Professional networking"',
-    'value="Something else"',
     'for="contact-message"',
     'name="message"',
     'name="subject"',
     'name="_gotcha"',
     'data-form-success',
+    'role="status"',
+    'aria-live="polite"',
     'data-form-error',
+    'role="alert"',
   ];
 
   for (const snippet of requiredContactMarkup) {
@@ -93,7 +95,27 @@ if (existsSync(contactPath)) {
     }
   }
 
-  for (const unapprovedContact of ['tel:', 'linkedin.com']) {
+  const requiredFieldPatterns = [
+    /<input[^>]*id="contact-name"[^>]*required[^>]*>/,
+    /<input[^>]*id="contact-email"[^>]*required[^>]*>/,
+    /<select[^>]*id="contact-topic"[^>]*required[^>]*>/,
+    /<textarea[^>]*id="contact-message"[^>]*required[^>]*>/,
+  ];
+
+  for (const pattern of requiredFieldPatterns) {
+    if (!pattern.test(contactHtml)) {
+      failures.push(
+        `contact/index.html is missing a required form field matching ${pattern}`,
+      );
+    }
+  }
+
+  for (const unapprovedContact of [
+    'tel:',
+    'linkedin.com',
+    'value="Project or product idea"',
+    'value="Something else"',
+  ]) {
     if (contactHtml.toLowerCase().includes(unapprovedContact)) {
       failures.push(
         `contact/index.html includes an unapproved contact method: ${unapprovedContact}`,

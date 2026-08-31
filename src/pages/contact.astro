@@ -22,8 +22,8 @@ const formEnabled = isContactFormEnabled(
         <h1>Let’s start a conversation.</h1>
       </div>
       <p class="page-hero__lede">
-        Have a project, an idea, or a question about something on this site?
-        Send a note below, or reach out directly by email or GitHub.
+        Interested in a project, an idea, or something you saw on this site?
+        Send me a message or contact me directly by email.
       </p>
     </div>
   </section>
@@ -123,8 +123,9 @@ const formEnabled = isContactFormEnabled(
               <p class="eyebrow">Send a message</p>
               <h2>Tell me what you have in mind</h2>
               <p>
-                Share a little context and I’ll respond as soon as I can. Fields
-                marked <span aria-hidden="true">*</span> are required.
+                Share a little context so I can understand what you have in
+                mind. Fields marked <span aria-hidden="true">*</span> are
+                required.
               </p>
             </div>
 
@@ -184,17 +185,14 @@ const formEnabled = isContactFormEnabled(
                     <option value="" selected disabled>
                       Select a topic
                     </option>
+                    <option value="General inquiry">General inquiry</option>
                     <option value="Freelance project">Freelance project</option>
                     <option value="Technical collaboration">
                       Technical collaboration
                     </option>
-                    <option value="Project or product idea">
-                      Project or product idea
-                    </option>
                     <option value="Professional networking">
                       Professional networking
                     </option>
-                    <option value="Something else">Something else</option>
                   </select>
                 </div>
 
@@ -238,31 +236,34 @@ const formEnabled = isContactFormEnabled(
                 />
               </div>
 
-              <div
-                class="form-status form-status--success"
-                data-form-success
-                role="status"
-                aria-live="polite"
-                tabindex="-1"
-                hidden
-              >
-                <span aria-hidden="true">✓</span>
-                Thanks—your message was sent. I’ll be in touch soon.
-              </div>
+              <div class="form-status-area">
+                <div
+                  class="form-status form-status--success"
+                  data-form-success
+                  role="status"
+                  aria-live="polite"
+                  tabindex="-1"
+                  hidden
+                >
+                  <span aria-hidden="true">✓</span>
+                  Thanks—your message was sent. I’ll review it and respond by
+                  email.
+                </div>
 
-              <div
-                class="form-status form-status--error"
-                data-form-error
-                role="alert"
-                tabindex="-1"
-                hidden
-              >
-                <span aria-hidden="true">!</span>
-                <span data-form-error-message>
-                  Your message could not be sent. Please try again or email me
-                  directly.
-                </span>{' '}
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                <div
+                  class="form-status form-status--error"
+                  data-form-error
+                  role="alert"
+                  tabindex="-1"
+                  hidden
+                >
+                  <span aria-hidden="true">!</span>
+                  <span data-form-error-message>
+                    I couldn’t send your message right now. Please try again or
+                    email me directly at
+                  </span>{' '}
+                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+                </div>
               </div>
 
               <div class="contact-form__footer">
@@ -280,8 +281,9 @@ const formEnabled = isContactFormEnabled(
                     rel="noreferrer"
                   >
                     Formspree<span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  . Do not include sensitive information.
+                  </a>{' '}
+                  and delivered to me so I can respond. Do not include sensitive
+                  information.
                 </p>
               </div>
             </form>
@@ -394,8 +396,8 @@ const formEnabled = isContactFormEnabled(
         if (!response.ok) {
           showError(
             response.status === 429
-              ? 'I’m receiving several messages right now. Please wait a moment, try again, or email me directly.'
-              : 'Your message could not be sent. Please try again or email me directly.',
+              ? 'I’m receiving several messages right now. Please wait a moment, try again, or email me directly at'
+              : 'I couldn’t send your message right now. Please try again or email me directly at',
           );
           return;
         }
@@ -407,7 +409,7 @@ const formEnabled = isContactFormEnabled(
         }
       } catch {
         showError(
-          'A network error prevented your message from being sent. Please try again or email me directly.',
+          'I couldn’t send your message right now. Please try again or email me directly at',
         );
       } finally {
         isSubmitting = false;

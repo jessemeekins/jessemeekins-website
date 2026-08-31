@@ -63,7 +63,7 @@ export const siteConfig: SiteConfig = {
   location: '',
   email: 'jessemeekins@me.com',
   contactFormEndpoint: 'https://formspree.io/f/mkjnjnpz',
-  contactFormSubject: 'New portfolio contact from jessemeekins.com',
+  contactFormSubject: 'New message from jessemeekins.com',
   availability: '',
   resumePath: '',
   social: [{ label: 'GitHub', href: 'https://github.com/jessemeekins' }],

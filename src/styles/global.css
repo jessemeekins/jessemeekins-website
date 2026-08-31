@@ -1383,9 +1383,13 @@
     overflow: hidden;
   }
 
+  .form-status-area {
+    min-height: 4.5rem;
+    margin-top: 1.25rem;
+  }
+
   .form-status {
     padding: 0.9rem 1rem;
-    margin-top: 1.25rem;
     border: 1px solid;
     border-radius: var(--radius-sm);
     color: var(--text);
