@@ -139,7 +139,7 @@
   }
 
   h1 {
-    font-size: clamp(3rem, 7.2vw, 6.65rem);
+    font-size: clamp(2.75rem, 6.2vw, 5.8rem);
   }
 
   h2 {
@@ -952,7 +952,7 @@
   }
 
   .page-hero h1 {
-    font-size: clamp(3.2rem, 8vw, 7.2rem);
+    font-size: clamp(2.9rem, 6.7vw, 6.1rem);
   }
 
   .page-hero__lede {
