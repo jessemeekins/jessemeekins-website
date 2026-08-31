@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { projects, projectCategories } from '../src/data/projects';
 import { services } from '../src/data/services';
 import { siteConfig } from '../src/config/site';
+import { isContactFormEnabled } from '../src/lib/contact';
 
 describe('portfolio content', () => {
   it('contains every required service', () => {
@@ -39,10 +40,27 @@ describe('portfolio content', () => {
     ]);
   });
 
-  it('uses safe empty optional contact values', () => {
-    expect(siteConfig.email).toBe('');
+  it('uses the approved public contact values', () => {
+    expect(siteConfig.email).toBe('jessemeekins@me.com');
+    expect(siteConfig.contactFormEndpoint).toBe(
+      'https://formspree.io/f/mkjnjnpz',
+    );
+    expect(siteConfig.social).toContainEqual({
+      label: 'GitHub',
+      href: 'https://github.com/jessemeekins',
+    });
     expect(siteConfig.resumePath).toBe('');
-    expect(siteConfig.social).toEqual([]);
+  });
+
+  it('only enables the contact form with its flag and a valid Formspree endpoint', () => {
+    expect(isContactFormEnabled(true, 'https://formspree.io/f/mkjnjnpz')).toBe(
+      true,
+    );
+    expect(isContactFormEnabled(false, siteConfig.contactFormEndpoint)).toBe(
+      false,
+    );
+    expect(isContactFormEnabled(true, '')).toBe(false);
+    expect(isContactFormEnabled(true, 'https://example.com/form')).toBe(false);
   });
 
   it('uses personal public navigation labels', () => {

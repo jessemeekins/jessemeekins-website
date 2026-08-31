@@ -4,9 +4,10 @@ The foundation uses cautious provisional copy and intentionally hides unapproved
 
 - [ ] Final professional biography
 - [ ] Preferred professional title and exact capitalization
-- [ ] Public email address
+- [x] Public email address — `jessemeekins@me.com`
 - [ ] LinkedIn profile URL
-- [ ] GitHub profile URL, if it should be public
+- [x] GitHub profile URL — `https://github.com/jessemeekins`
+- [x] Contact form destination — Formspree endpoint approved for public use
 - [ ] Public location, if desired
 - [ ] Final résumé PDF with approved public contact details
 - [ ] Verified experience roles, organizations, dates, and responsibilities
@@ -23,7 +24,8 @@ The foundation uses cautious provisional copy and intentionally hides unapproved
 
 ## Current publishing safeguards
 
-- Email, social links, location, availability, and résumé download remain hidden while empty.
+- Approved email and GitHub details are public; location, availability, LinkedIn, and résumé download remain hidden while empty.
+- The contact form is rendered only when its feature flag is enabled and its endpoint is a valid Formspree URL.
 - Experience, education, and certifications do not display empty headings.
 - Optional project links are not rendered when absent.
 - Project outcomes avoid customers, adoption, revenue, production usage, and performance claims.

@@ -8,7 +8,7 @@ The architecture is deliberately reusable: identity, navigation, contact details
 
 - [Astro](https://astro.build/) with strict TypeScript and static output
 - Semantic HTML and original CSS using custom properties
-- Small, focused client scripts for theme preference, mobile navigation, and project filters
+- Small, focused client scripts for theme preference, mobile navigation, project filters, and contact-form enhancement
 - Astro Sitemap for generated XML sitemaps
 - Vitest for content-model tests
 - ESLint, Prettier, Astro Check, and HTML Validate for quality controls
@@ -72,7 +72,7 @@ Start with these files:
 - `src/data/resume.ts` — competencies, experience, education, certifications, and selected projects
 - `src/config/site.ts` and `src/styles/global.css` — theme colors and design tokens
 
-Optional fields are hidden when empty. Do not add placeholder URLs, an unapproved email address, or a résumé path until the matching public asset exists.
+Optional fields are hidden when empty. Do not add placeholder URLs or a résumé path until the matching public asset exists.
 
 The public labels **What I Do** and **Selected Work** intentionally keep the existing `/services/` and `/projects/` routes. Project status labels should distinguish portfolio projects, prototypes, working concepts, and active development from deployed products.
 
@@ -107,11 +107,14 @@ Add `jessemeekins.com` in Render and confirm that Render adds the corresponding 
 
 ## Security and privacy
 
-- The site has no authentication, database, cookies, analytics, trackers, or form backend.
+- The site has no authentication, database, cookies, analytics, or trackers.
+- Contact submissions are sent directly to Formspree using the public endpoint in `src/config/site.ts`; no API key or other secret belongs in the repository.
+- The contact form includes a hidden `_gotcha` honeypot, a fixed subject, native browser validation, and a direct email fallback. Do not include sensitive information in a test submission.
 - `.env` files are ignored. No environment variables are currently required, so an `.env.example` is intentionally omitted.
 - Never commit tokens, credentials, private repository URLs, home addresses, private phone numbers, unapproved email addresses, or sensitive employer information.
 - External links opened in new tabs receive `noopener noreferrer`.
-- A contact form is intentionally absent until a real, privacy-appropriate delivery backend is selected.
+
+To disable the form while retaining direct contact options, set `features.contactForm` to `false`. The form also stays hidden if `contactFormEndpoint` is empty or is not a valid Formspree form URL.
 
 ## License and reuse
 

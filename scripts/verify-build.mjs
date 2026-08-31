@@ -55,6 +55,53 @@ for (const file of htmlFiles) {
   }
 }
 
+const contactPath = join(dist, 'contact/index.html');
+if (existsSync(contactPath)) {
+  const contactHtml = readFileSync(contactPath, 'utf8');
+  const requiredContactMarkup = [
+    'jessemeekins@me.com',
+    'mailto:jessemeekins@me.com',
+    'https://github.com/jessemeekins',
+    'action="https://formspree.io/f/mkjnjnpz"',
+    'method="POST"',
+    'data-contact-form',
+    'for="contact-name"',
+    'name="name"',
+    'for="contact-email"',
+    'name="email"',
+    'type="email"',
+    'for="contact-topic"',
+    'name="topic"',
+    'value="Freelance project"',
+    'value="Technical collaboration"',
+    'value="Project or product idea"',
+    'value="Professional networking"',
+    'value="Something else"',
+    'for="contact-message"',
+    'name="message"',
+    'name="subject"',
+    'name="_gotcha"',
+    'data-form-success',
+    'data-form-error',
+  ];
+
+  for (const snippet of requiredContactMarkup) {
+    if (!contactHtml.includes(snippet)) {
+      failures.push(
+        `contact/index.html is missing required markup: ${snippet}`,
+      );
+    }
+  }
+
+  for (const unapprovedContact of ['tel:', 'linkedin.com']) {
+    if (contactHtml.toLowerCase().includes(unapprovedContact)) {
+      failures.push(
+        `contact/index.html includes an unapproved contact method: ${unapprovedContact}`,
+      );
+    }
+  }
+}
+
 if (failures.length > 0) {
   console.error(failures.join('\n'));
   process.exit(1);

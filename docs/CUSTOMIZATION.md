@@ -84,7 +84,7 @@ To enable the download button:
 
 The button remains hidden while `resumePath` is empty.
 
-## 8. Contact methods
+## 8. Contact methods and form
 
 Add only approved public details in `src/config/site.ts`:
 
@@ -92,8 +92,14 @@ Add only approved public details in `src/config/site.ts`:
 - `location`
 - `availability`
 - `social`
+- `contactFormEndpoint`
+- `contactFormSubject`
 
-Social entries require a label and full HTTPS URL. The site intentionally has no nonfunctional form.
+Social entries require a label and full HTTPS URL. The current public GitHub URL is stored in `social`, so the header/footer link data and Contact page use the same source.
+
+The contact form submits directly to Formspree. Its endpoint is public configuration—not a secret—and no API key is required in this repository. Keep the endpoint in the exact `https://formspree.io/f/<form-id>` format. Set `features.contactForm` to `false`, clear the endpoint, or provide an invalid endpoint to hide the form cleanly while keeping email and GitHub available.
+
+Before publishing a changed endpoint, make no more than one clearly labeled test submission. Confirm that Formspree accepts it, that the recipient inbox receives it, and that name, email, topic, message, and the fixed subject arrive correctly. Never place credentials or sensitive information in a test message.
 
 ## 9. SEO
 
@@ -109,7 +115,7 @@ When changing domains:
 
 ## 10. Feature flags
 
-`src/config/site.ts` currently provides flags for the theme toggle and project filters. Turning a flag off removes the matching control while preserving the underlying content.
+`src/config/site.ts` provides flags for the theme toggle, project filters, and contact form. Turning a flag off removes the matching control while preserving the underlying content or direct-contact fallback.
 
 ## Final verification
 

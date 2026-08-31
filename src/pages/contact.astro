@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkButton from '../components/LinkButton.astro';
-import SocialLinks from '../components/SocialLinks.astro';
 import { siteConfig } from '../config/site';
+import { isContactFormEnabled } from '../lib/contact';
 
-const hasContactMethods = Boolean(
-  siteConfig.email || siteConfig.social.length > 0,
+const githubLink = siteConfig.social.find((link) => link.label === 'GitHub');
+const formEnabled = isContactFormEnabled(
+  siteConfig.features.contactForm,
+  siteConfig.contactFormEndpoint,
 );
 ---
 
@@ -17,12 +19,11 @@ const hasContactMethods = Boolean(
     <div class="container page-hero__grid">
       <div>
         <p class="eyebrow">Contact</p>
-        <h1>Interested in a project or idea?</h1>
+        <h1>Let’s start a conversation.</h1>
       </div>
       <p class="page-hero__lede">
-        Interested in a project, an idea, or something you saw on this site?
-        Feel free to connect. I’m open to select freelance work, technical
-        collaboration, project conversations, and professional networking.
+        Have a project, an idea, or a question about something on this site?
+        Send a note below, or reach out directly by email or GitHub.
       </p>
     </div>
   </section>
@@ -31,56 +32,389 @@ const hasContactMethods = Boolean(
     <div
       class:list={[
         'container',
-        'contact-grid',
-        !hasContactMethods && 'contact-grid--single',
+        'contact-layout',
+        !formEnabled && 'contact-layout--single',
       ]}
     >
-      {
-        hasContactMethods && (
-          <div class="contact-panel">
-            <h2>Connect</h2>
-            {siteConfig.email && (
-              <>
-                <p>
-                  Email is the best starting point for a project or professional
-                  conversation.
-                </p>
+      <aside class="contact-sidebar" aria-label="Direct contact options">
+        <div class="contact-panel">
+          <p class="eyebrow">Direct contact</p>
+          <h2>Connect with me</h2>
+          <p>
+            Email is the best starting point for a project or professional
+            conversation.
+          </p>
+
+          <dl class="contact-details">
+            {
+              siteConfig.email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${siteConfig.email}`}>
+                      {siteConfig.email}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              githubLink && (
+                <div>
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a href={githubLink.href} target="_blank" rel="noreferrer">
+                      github.com/jessemeekins
+                      <span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+
+          <div class="contact-actions">
+            {
+              siteConfig.email && (
                 <LinkButton href={`mailto:${siteConfig.email}`}>
                   Email me
                 </LinkButton>
-              </>
-            )}
-            {siteConfig.social.length > 0 && (
-              <SocialLinks links={siteConfig.social} />
-            )}
+              )
+            }
+            {
+              githubLink && (
+                <LinkButton href={githubLink.href} variant="secondary" external>
+                  View GitHub<span class="sr-only"> (opens in a new tab)</span>
+                </LinkButton>
+              )
+            }
+          </div>
+        </div>
+
+        <div class="contact-panel contact-panel--compact">
+          <h2>What I’m open to</h2>
+          <ul class="value-list">
+            <li>Select freelance work</li>
+            <li>Technical collaboration</li>
+            <li>Project and product ideas</li>
+            <li>Professional networking</li>
+          </ul>
+          {
+            siteConfig.location && (
+              <p>
+                <strong>Location:</strong> {siteConfig.location}
+              </p>
+            )
+          }
+          {
+            siteConfig.availability && (
+              <p>
+                <strong>Availability:</strong> {siteConfig.availability}
+              </p>
+            )
+          }
+        </div>
+      </aside>
+
+      {
+        formEnabled && (
+          <div class="contact-form-panel">
+            <div class="contact-form-panel__header">
+              <p class="eyebrow">Send a message</p>
+              <h2>Tell me what you have in mind</h2>
+              <p>
+                Share a little context and I’ll respond as soon as I can. Fields
+                marked <span aria-hidden="true">*</span> are required.
+              </p>
+            </div>
+
+            <form
+              class="contact-form"
+              action={siteConfig.contactFormEndpoint}
+              method="POST"
+              data-contact-form
+            >
+              <div class="contact-form__grid">
+                <div class="form-field">
+                  <label for="contact-name">
+                    Name{' '}
+                    <span class="required-marker" aria-hidden="true">
+                      *
+                    </span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">
+                    Email{' '}
+                    <span class="required-marker" aria-hidden="true">
+                      *
+                    </span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                  />
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-topic">
+                    Topic{' '}
+                    <span class="required-marker" aria-hidden="true">
+                      *
+                    </span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <select id="contact-topic" name="topic" required>
+                    <option value="" selected disabled>
+                      Select a topic
+                    </option>
+                    <option value="Freelance project">Freelance project</option>
+                    <option value="Technical collaboration">
+                      Technical collaboration
+                    </option>
+                    <option value="Project or product idea">
+                      Project or product idea
+                    </option>
+                    <option value="Professional networking">
+                      Professional networking
+                    </option>
+                    <option value="Something else">Something else</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-message">
+                    Message{' '}
+                    <span class="required-marker" aria-hidden="true">
+                      *
+                    </span>
+                    <span class="sr-only">(required)</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    minlength="20"
+                    maxlength="3000"
+                    rows="8"
+                    aria-describedby="contact-message-hint"
+                    required
+                  />
+                  <p class="form-hint" id="contact-message-hint">
+                    Please include at least 20 characters.
+                  </p>
+                </div>
+              </div>
+
+              <input
+                type="hidden"
+                name="subject"
+                value={siteConfig.contactFormSubject}
+              />
+
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-company">Leave this field empty</label>
+                <input
+                  id="contact-company"
+                  name="_gotcha"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div
+                class="form-status form-status--success"
+                data-form-success
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+                hidden
+              >
+                <span aria-hidden="true">✓</span>
+                Thanks—your message was sent. I’ll be in touch soon.
+              </div>
+
+              <div
+                class="form-status form-status--error"
+                data-form-error
+                role="alert"
+                tabindex="-1"
+                hidden
+              >
+                <span aria-hidden="true">!</span>
+                <span data-form-error-message>
+                  Your message could not be sent. Please try again or email me
+                  directly.
+                </span>{' '}
+                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              </div>
+
+              <div class="contact-form__footer">
+                <button
+                  class="button button--primary contact-form__submit"
+                  type="submit"
+                >
+                  <span data-submit-label>Send message</span>
+                </button>
+                <p class="privacy-note">
+                  This form is processed by{' '}
+                  <a
+                    href="https://formspree.io/legal/privacy-policy/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Formspree<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  . Do not include sensitive information.
+                </p>
+              </div>
+            </form>
           </div>
         )
       }
-
-      <div class="contact-panel">
-        <h2>What I’m open to</h2>
-        <p>The right conversation might involve:</p>
-        <ul class="value-list">
-          <li>Select freelance work</li>
-          <li>Technical collaboration</li>
-          <li>Project and product ideas</li>
-          <li>Professional networking</li>
-        </ul>
-        {
-          siteConfig.location && (
-            <p>
-              <strong>Location:</strong> {siteConfig.location}
-            </p>
-          )
-        }
-        {
-          siteConfig.availability && (
-            <p>
-              <strong>Availability:</strong> {siteConfig.availability}
-            </p>
-          )
-        }
-      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const submitButton =
+      form.querySelector<HTMLButtonElement>('[type="submit"]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const successStatus = form.querySelector<HTMLElement>(
+      '[data-form-success]',
+    );
+    const errorStatus = form.querySelector<HTMLElement>('[data-form-error]');
+    const errorMessage = form.querySelector<HTMLElement>(
+      '[data-form-error-message]',
+    );
+    const nameField = form.elements.namedItem(
+      'name',
+    ) as HTMLInputElement | null;
+    const emailField = form.elements.namedItem(
+      'email',
+    ) as HTMLInputElement | null;
+    const messageField = form.elements.namedItem(
+      'message',
+    ) as HTMLTextAreaElement | null;
+    let isSubmitting = false;
+
+    const setTextValidity = (
+      field: HTMLInputElement | HTMLTextAreaElement,
+      minimumLength: number,
+      message: string,
+    ) => {
+      field.value = field.value.trim();
+      field.setCustomValidity(
+        field.value.length >= minimumLength ? '' : message,
+      );
+    };
+
+    const hideStatuses = () => {
+      if (successStatus) successStatus.hidden = true;
+      if (errorStatus) errorStatus.hidden = true;
+    };
+
+    const showError = (message: string) => {
+      if (!errorStatus || !errorMessage) return;
+      errorMessage.textContent = message;
+      errorStatus.hidden = false;
+      errorStatus.focus();
+    };
+
+    nameField?.addEventListener('input', () => nameField.setCustomValidity(''));
+    emailField?.addEventListener('input', () =>
+      emailField.setCustomValidity(''),
+    );
+    messageField?.addEventListener('input', () =>
+      messageField.setCustomValidity(''),
+    );
+
+    form.addEventListener('submit', async (event) => {
+      if (isSubmitting) {
+        event.preventDefault();
+        return;
+      }
+
+      if (
+        !submitButton ||
+        !submitLabel ||
+        !nameField ||
+        !emailField ||
+        !messageField
+      )
+        return;
+
+      hideStatuses();
+      setTextValidity(nameField, 2, 'Please enter your name.');
+      emailField.value = emailField.value.trim();
+      setTextValidity(
+        messageField,
+        20,
+        'Please include at least 20 characters in your message.',
+      );
+
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+        return;
+      }
+
+      event.preventDefault();
+      isSubmitting = true;
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      submitLabel.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          showError(
+            response.status === 429
+              ? 'I’m receiving several messages right now. Please wait a moment, try again, or email me directly.'
+              : 'Your message could not be sent. Please try again or email me directly.',
+          );
+          return;
+        }
+
+        form.reset();
+        if (successStatus) {
+          successStatus.hidden = false;
+          successStatus.focus();
+        }
+      } catch {
+        showError(
+          'A network error prevented your message from being sent. Please try again or email me directly.',
+        );
+      } finally {
+        isSubmitting = false;
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        submitLabel.textContent = 'Send message';
+      }
+    });
+  }
+</script>

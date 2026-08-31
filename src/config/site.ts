@@ -17,6 +17,8 @@ export interface SiteConfig {
   siteUrl: string;
   location?: string;
   email?: string;
+  contactFormEndpoint?: string;
+  contactFormSubject: string;
   availability?: string;
   resumePath?: string;
   social: SocialLink[];
@@ -41,6 +43,7 @@ export interface SiteConfig {
   features: {
     themeToggle: boolean;
     projectFilters: boolean;
+    contactForm: boolean;
   };
   seo: {
     defaultImage?: string;
@@ -58,10 +61,12 @@ export const siteConfig: SiteConfig = {
     'I combine project management, systems analysis, operational leadership, and hands-on software development to build practical tools and explore useful product ideas.',
   siteUrl: 'https://jessemeekins.com',
   location: '',
-  email: '',
+  email: 'jessemeekins@me.com',
+  contactFormEndpoint: 'https://formspree.io/f/mkjnjnpz',
+  contactFormSubject: 'New portfolio contact from jessemeekins.com',
   availability: '',
   resumePath: '',
-  social: [],
+  social: [{ label: 'GitHub', href: 'https://github.com/jessemeekins' }],
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
@@ -92,6 +97,7 @@ export const siteConfig: SiteConfig = {
   features: {
     themeToggle: true,
     projectFilters: true,
+    contactForm: true,
   },
   seo: {
     defaultImage: '/og.png',
