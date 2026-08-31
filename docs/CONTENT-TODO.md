@@ -16,7 +16,8 @@ The foundation uses cautious provisional copy and intentionally hides unapproved
 - [ ] Approved project screenshots or visual assets
 - [ ] Verified project outcomes and testing details
 - [ ] Availability statement
-- [ ] Any legal, employer, fire-service, or outside-work disclaimers
+- [ ] Final freelance-availability wording
+- [ ] Approved employer, fire-service, and outside-work disclaimer wording
 - [ ] Confirmation that project names and descriptions are approved for public use
 - [ ] Final social-preview copy and image approval
 

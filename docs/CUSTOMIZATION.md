@@ -12,6 +12,7 @@ Edit `src/config/site.ts`:
 - `biography`
 - `siteUrl`
 - optional `location`, `email`, and `availability`
+- centralized `copy.home`, `copy.cta`, and `copy.footer` language
 
 Leave an optional string empty to hide its interface. Do not use visible placeholder content on the public site.
 
@@ -35,16 +36,16 @@ Change the `navigation` array in `src/config/site.ts`. The header, mobile naviga
 
 If a page is removed, remove its navigation entry and confirm that no other page links to it.
 
-## 4. Services
+## 4. What I Do
 
-Edit `src/data/services.ts`. Each entry includes:
+Edit `src/data/services.ts`. The internal file and `/services/` route remain stable, while the public label is **What I Do**. Each focus-area entry includes:
 
 - a display number
 - title
 - practical description
-- client value statement
+- personal contribution statement
 
-Cards are generated automatically on the home and services pages.
+Cards are generated automatically in the homepage **Areas of Focus** section and on the **What I Do** page. Write descriptions in first person when the site represents an individual.
 
 ## 5. Projects
 
@@ -59,12 +60,15 @@ Edit `src/data/projects.ts`. Each project supports:
 - featured flag
 - visual identifier
 - optional expanded requirements, responsibilities, workflow, testing, and lessons
+- optional next steps
 
 Missing repository and live-site values are hidden automatically. Never add a fabricated URL or claim.
 
+Use honest status labels such as `Portfolio project`, `Prototype`, `Working concept`, and `In development`. Do not imply customers, deployment, adoption, or commercial results without verification.
+
 ## 6. Case studies
 
-Every project in `src/data/projects.ts` automatically generates a route at `/projects/<slug>/` using `src/pages/projects/[slug].astro`.
+Every project in `src/data/projects.ts` automatically generates a route at `/projects/<slug>/` using `src/pages/projects/[slug].astro`. The public page label is **Selected Work**, but the route remains `/projects/`.
 
 For a detailed case study, populate the optional arrays. When an optional case-study array is absent, the template uses cautious general guidance so the layout remains complete. Replace that guidance with verified project-specific content before promoting a case study as final.
 
@@ -115,4 +119,4 @@ After any customization:
 npm run validate
 ```
 
-Then review the home, about, services, projects, one detailed case study, résumé, contact, and 404 pages at mobile and desktop sizes in both themes.
+Then review the home, About, What I Do, Selected Work, one detailed project story, résumé, contact, and 404 pages at mobile and desktop sizes in both themes.

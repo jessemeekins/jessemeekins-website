@@ -1,30 +1,31 @@
 ---
 import LinkButton from './LinkButton.astro';
+import { siteConfig } from '../config/site';
+
+const { home } = siteConfig.copy;
 ---
 
 <section class="hero section" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__content">
       <p class="eyebrow">
-        <span aria-hidden="true"></span> Leadership × Systems × Software
+        <span aria-hidden="true"></span>
+        {home.eyebrow}
       </p>
       <h1 id="hero-title">
-        Clarity for complex work.<br /><em>Systems built to deliver.</em>
+        {home.headingLead}<br /><em>{home.headingEmphasis}</em>
       </h1>
-      <p class="hero__lede">
-        Jesse Meekins bridges operations, requirements, and technology—turning
-        real-world problems into practical systems and dependable software.
-      </p>
+      <p class="hero__lede">{home.introduction}</p>
       <div class="button-group">
-        <LinkButton href="/projects/">Explore selected work</LinkButton>
-        <LinkButton href="/contact/" variant="secondary"
-          >Start a conversation</LinkButton
+        <LinkButton href="/projects/">{home.primaryAction}</LinkButton>
+        <LinkButton href="/about/" variant="secondary"
+          >{home.secondaryAction}</LinkButton
         >
       </div>
       <dl class="hero__principles">
-        <div><dt>01</dt><dd>Understand the operation</dd></div>
-        <div><dt>02</dt><dd>Define what matters</dd></div>
-        <div><dt>03</dt><dd>Deliver with discipline</dd></div>
+        <div><dt>01</dt><dd>Understand the problem</dd></div>
+        <div><dt>02</dt><dd>Organize the work</dd></div>
+        <div><dt>03</dt><dd>Build and improve</dd></div>
       </dl>
     </div>
     <div class="hero-system" aria-hidden="true">
@@ -35,11 +36,11 @@ import LinkButton from './LinkButton.astro';
       <div class="hero-system__core">
         <span>JM</span><small>Systems / 01</small>
       </div>
-      <div class="hero-system__node hero-system__node--one">DISCOVER</div>
-      <div class="hero-system__node hero-system__node--two">DEFINE</div>
-      <div class="hero-system__node hero-system__node--three">DELIVER</div>
+      <div class="hero-system__node hero-system__node--one">PLAN</div>
+      <div class="hero-system__node hero-system__node--two">BUILD</div>
+      <div class="hero-system__node hero-system__node--three">LEARN</div>
       <p class="hero-system__caption">
-        Operational intelligence<br />Structured for action
+        Projects / Systems<br />Code / Documentation
       </p>
     </div>
   </div>

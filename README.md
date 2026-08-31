@@ -1,8 +1,8 @@
 # JesseMeekins.com
 
-A fast, accessible, content-driven professional portfolio for Jesse Meekins. The site presents project-management, systems-analysis, leadership, technology-integration, and software-development work without relying on a database, CMS, tracking, or a client-side application framework.
+A fast, accessible, content-driven personal portfolio for Jesse Meekins. The site presents independent projects, developing product ideas, project-management work, systems thinking, and hands-on software development without relying on a database, CMS, tracking, or a client-side application framework.
 
-The architecture is deliberately reusable: identity, navigation, contact details, services, projects, résumé content, theme values, SEO defaults, and feature flags are centralized instead of embedded throughout page components.
+The architecture is deliberately reusable: identity, navigation, contact details, focus areas, projects, résumé content, core homepage and CTA copy, theme values, SEO defaults, and feature flags are centralized instead of embedded throughout page components.
 
 ## Technology stack
 
@@ -67,12 +67,14 @@ tests/             Content-model tests
 Start with these files:
 
 - `src/config/site.ts` — name, title, biography, public contact details, social links, navigation, SEO image, and feature flags
-- `src/data/services.ts` — service entries and client value statements
+- `src/data/services.ts` — “What I Do” focus areas and personal contribution statements
 - `src/data/projects.ts` — project cards and case-study data
 - `src/data/resume.ts` — competencies, experience, education, certifications, and selected projects
 - `src/config/site.ts` and `src/styles/global.css` — theme colors and design tokens
 
 Optional fields are hidden when empty. Do not add placeholder URLs, an unapproved email address, or a résumé path until the matching public asset exists.
+
+The public labels **What I Do** and **Selected Work** intentionally keep the existing `/services/` and `/projects/` routes. Project status labels should distinguish portfolio projects, prototypes, working concepts, and active development from deployed products.
 
 See [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for the full content workflow and [docs/CONTENT-TODO.md](docs/CONTENT-TODO.md) for details that still require Jesse’s confirmation.
 

@@ -16,7 +16,7 @@ import SocialLinks from './SocialLinks.astro';
         >
         <span class="brand__name">{siteConfig.name}</span>
       </a>
-      <p>{siteConfig.title}</p>
+      <p>A personal portfolio of projects, systems, and ongoing work.</p>
     </div>
     <nav aria-label="Footer navigation">
       <ul class="footer-nav">
@@ -41,7 +41,7 @@ import SocialLinks from './SocialLinks.astro';
   <div class="container site-footer__base">
     <p>
       © {new Date().getFullYear()}
-      {siteConfig.name}. Built with care and without tracking.
+      {siteConfig.name}. {siteConfig.copy.footer}
     </p>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>

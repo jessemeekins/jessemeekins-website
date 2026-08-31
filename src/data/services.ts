@@ -10,42 +10,42 @@ export const services: Service[] = [
     number: '01',
     title: 'Project Management',
     description:
-      'Structure ambiguous initiatives, align contributors, and keep delivery visible from kickoff through closeout.',
-    value: 'Clear ownership, realistic plans, and fewer surprises.',
+      'I organize projects that begin with open questions, clarify who owns what, and keep the work visible from planning through review.',
+    value: 'Practical plans, clear decisions, and steady follow-through.',
   },
   {
     number: '02',
     title: 'Systems Analysis',
     description:
-      'Translate operational needs into requirements, workflows, data relationships, and implementation-ready decisions.',
-    value: 'A shared understanding of what to build and why.',
+      'I turn real operating needs into requirements, workflows, data relationships, and decisions that can guide a build.',
+    value: 'A clearer picture of what the system needs to do and why.',
   },
   {
     number: '03',
     title: 'Software Development',
     description:
-      'Create focused web applications and internal tools around the work people actually need to perform.',
-    value: 'Dependable software shaped by real operating context.',
+      'I build focused web applications and tools around the work people actually need to complete.',
+    value: 'Useful software shaped by a practical problem.',
   },
   {
     number: '04',
     title: 'Technology Integration',
     description:
-      'Connect tools, data, and processes so information moves cleanly across the organization.',
-    value: 'Less duplicate effort and more reliable handoffs.',
+      'I map how tools, data, and processes fit together, then plan connections that reduce duplicate work and unclear handoffs.',
+    value: 'Technology that fits the surrounding workflow.',
   },
   {
     number: '05',
     title: 'Process & Workflow Improvement',
     description:
-      'Map current-state work, identify friction, and design practical improvements that teams can sustain.',
-    value: 'Simpler operations with clearer controls.',
+      'I study how work moves today, identify friction, and design changes that are understandable enough to maintain.',
+    value: 'Simpler steps and more visible responsibilities.',
   },
   {
     number: '06',
     title: 'Technical Documentation',
     description:
-      'Turn system knowledge into useful requirements, guides, diagrams, and decision records.',
-    value: 'Knowledge that remains usable beyond a single conversation.',
+      'I document requirements, decisions, workflows, and system behavior so the work remains understandable later.',
+    value: 'Useful context that does not disappear after a meeting.',
   },
 ];

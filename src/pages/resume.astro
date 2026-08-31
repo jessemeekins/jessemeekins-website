@@ -12,13 +12,13 @@ const selectedProjects = resume.selectedProjectSlugs
 
 <BaseLayout
   title="Résumé"
-  description="Professional résumé for Jesse Meekins, spanning project management, systems analysis, leadership, integration, and software development."
+  description="My professional résumé, focused on project management, systems analysis, operational leadership, integration, and software development."
 >
   <section class="page-hero">
     <div class="container page-hero__grid">
       <div>
         <p class="eyebrow">Résumé</p>
-        <h1>Leadership, systems, and delivery.</h1>
+        <h1>Project planning, systems, and software.</h1>
       </div>
       <div>
         <p class="page-hero__lede">{resume.summary}</p>
@@ -124,15 +124,6 @@ const selectedProjects = resume.selectedProjectSlugs
             ))
           }
         </section>
-
-        {
-          (resume.experience.length === 0 || resume.education.length === 0) && (
-            <p class="empty-note">
-              Verified experience, education, certifications, and résumé PDF
-              will be added after Jesse’s content review.
-            </p>
-          )
-        }
       </div>
     </div>
   </section>

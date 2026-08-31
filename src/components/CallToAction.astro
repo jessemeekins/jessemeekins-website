@@ -1,16 +1,19 @@
 ---
 import LinkButton from './LinkButton.astro';
+import { siteConfig } from '../config/site';
 
 interface Props {
   eyebrow?: string;
   title?: string;
   description?: string;
+  action?: string;
 }
 
 const {
-  eyebrow = 'Build the next system well',
-  title = 'Have a complex project that needs clarity?',
-  description = 'Start with the operational reality. From there, we can shape the requirements, plan the work, and build a practical path forward.',
+  eyebrow = siteConfig.copy.cta.eyebrow,
+  title = siteConfig.copy.cta.title,
+  description = siteConfig.copy.cta.description,
+  action = siteConfig.copy.cta.action,
 } = Astro.props;
 ---
 
@@ -23,7 +26,7 @@ const {
       </div>
       <div>
         <p>{description}</p>
-        <LinkButton href="/contact/">Start a conversation</LinkButton>
+        <LinkButton href="/contact/">{action}</LinkButton>
       </div>
     </div>
   </div>

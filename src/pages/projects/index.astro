@@ -7,20 +7,19 @@ import { siteConfig } from '../../config/site';
 ---
 
 <BaseLayout
-  title="Projects"
-  description="Selected project-management, systems-analysis, software, AI, operations, and integration case studies by Jesse Meekins."
+  title="Selected Work"
+  description="Applications, product ideas, and technical projects I’ve designed, managed, built, or am actively developing."
 >
   <section class="page-hero">
     <div class="container page-hero__grid">
       <div>
-        <p class="eyebrow">Portfolio</p>
-        <h1>Selected systems and product work.</h1>
+        <p class="eyebrow">Selected Work</p>
+        <h1>Projects, experiments, and ideas I’m building.</h1>
       </div>
       <p class="page-hero__lede">
-        A data-driven collection of case studies showing how operational
-        problems can become requirements, workflows, and usable technical
-        systems. Claims remain intentionally cautious until final outcomes are
-        verified.
+        This is a collection of applications, product ideas, and technical
+        projects I’ve designed, managed, or built. Some are active development
+        projects, while others are working concepts that continue to evolve.
       </p>
     </div>
   </section>
@@ -41,7 +40,7 @@ import { siteConfig } from '../../config/site';
               aria-pressed="true"
               data-filter="All"
             >
-              All projects
+              All work
             </button>
             {projectCategories.map((category) => (
               <button
@@ -66,7 +65,8 @@ import { siteConfig } from '../../config/site';
   </section>
 
   <CallToAction
-    title="Working through a project with more questions than answers?"
+    title="Interested in one of these projects?"
+    description="I’m open to thoughtful conversations about the ideas, technical decisions, and work still ahead."
   />
 
   <script>

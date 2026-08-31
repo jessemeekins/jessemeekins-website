@@ -21,6 +21,23 @@ export interface SiteConfig {
   resumePath?: string;
   social: SocialLink[];
   navigation: NavItem[];
+  copy: {
+    home: {
+      eyebrow: string;
+      headingLead: string;
+      headingEmphasis: string;
+      introduction: string;
+      primaryAction: string;
+      secondaryAction: string;
+    };
+    cta: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      action: string;
+    };
+    footer: string;
+  };
   features: {
     themeToggle: boolean;
     projectFilters: boolean;
@@ -36,9 +53,9 @@ export const siteConfig: SiteConfig = {
   shortName: 'JM',
   title: 'Project Manager, Systems Analyst, and Developer',
   description:
-    'Jesse Meekins turns operational problems into clear requirements, practical systems, and dependable software.',
+    'The personal portfolio of Jesse Meekins, featuring software projects, systems thinking, project management, and ongoing product ideas.',
   biography:
-    'A cross-functional professional working at the intersection of leadership, operations, requirements, and software delivery.',
+    'I combine project management, systems analysis, operational leadership, and hands-on software development to build practical tools and explore useful product ideas.',
   siteUrl: 'https://jessemeekins.com',
   location: '',
   email: '',
@@ -48,18 +65,37 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
-    { label: 'Services', href: '/services/' },
-    { label: 'Projects', href: '/projects/' },
+    { label: 'What I Do', href: '/services/' },
+    { label: 'Selected Work', href: '/projects/' },
     { label: 'Résumé', href: '/resume/' },
     { label: 'Contact', href: '/contact/' },
   ],
+  copy: {
+    home: {
+      eyebrow: 'Independent projects and freelance work',
+      headingLead: 'I turn practical ideas into',
+      headingEmphasis: 'organized, useful software.',
+      introduction:
+        'I’m Jesse Meekins—a project manager and developer building applications, exploring product ideas, and documenting the work behind them.',
+      primaryAction: 'View selected work',
+      secondaryAction: 'About me',
+    },
+    cta: {
+      eyebrow: 'Open to the right conversation',
+      title: 'Interested in the work?',
+      description:
+        'I’m open to thoughtful freelance projects, technical collaboration, and conversations about the applications featured here.',
+      action: 'Let’s connect',
+    },
+    footer: 'Designed and built by Jesse Meekins.',
+  },
   features: {
     themeToggle: true,
     projectFilters: true,
   },
   seo: {
     defaultImage: '/og.png',
-    imageAlt: 'Jesse Meekins — clarity, systems, delivery',
+    imageAlt: 'Jesse Meekins — Projects. Systems. Code.',
   },
 };
 

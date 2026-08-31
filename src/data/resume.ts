@@ -14,7 +14,7 @@ export interface EducationEntry {
 
 export const resume = {
   summary:
-    'Cross-functional professional combining operational leadership, systems analysis, project coordination, and software development to turn complex needs into practical delivery plans.',
+    'I combine operational leadership, project planning, systems analysis, and software development to turn practical ideas into organized, useful work.',
   competencies: [
     'Project planning',
     'Requirements analysis',

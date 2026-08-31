@@ -7,19 +7,19 @@ import { services } from '../data/services';
 ---
 
 <BaseLayout
-  title="Services"
-  description="Project management, systems analysis, software development, integration, process improvement, and technical documentation services."
+  title="What I Do"
+  description="The areas where I do my best work: project management, systems analysis, software development, integration, workflow improvement, and documentation."
 >
   <section class="page-hero">
     <div class="container page-hero__grid">
       <div>
-        <p class="eyebrow">Services</p>
-        <h1>Practical support for complex delivery.</h1>
+        <p class="eyebrow">What I Do</p>
+        <h1>I organize complex work and build practical software.</h1>
       </div>
       <p class="page-hero__lede">
-        Services are framed around the outcome a team needs: aligned work, clear
-        requirements, appropriate software, reliable integration, stronger
-        processes, and knowledge that lasts.
+        These are the areas where I do my best work—organizing complex projects,
+        defining how systems should function, and building practical software
+        around real needs.
       </p>
     </div>
   </section>
@@ -27,9 +27,9 @@ import { services } from '../data/services';
   <section class="section">
     <div class="container">
       <SectionHeading
-        eyebrow="Capabilities"
-        title="Engagements can begin with a project, a process, or a question."
-        description="Scope is shaped around the current operating context. Pricing is intentionally not published in this first milestone."
+        eyebrow="Areas of Focus"
+        title="I can contribute at more than one point in the project."
+        description="Sometimes the work starts with an idea, a workflow problem, or a set of requirements that still needs structure. I focus on the part that will make the next decision clearer."
       />
       <div class="service-grid">
         {services.map((service) => <ServiceCard service={service} />)}
@@ -42,14 +42,14 @@ import { services } from '../data/services';
       <p class="prose-grid__aside">How the work fits</p>
       <div class="prose-grid__content">
         <p class="lead">
-          These services are strongest when they operate as one connected
-          delivery system.
+          These areas are most useful when I treat them as connected parts of
+          the same project.
         </p>
         <p>
-          A software request may reveal a workflow problem. An integration may
-          need stronger requirements. A project plan may depend on decisions
-          that have not been documented. The work follows those connections
-          while keeping scope and ownership explicit.
+          A software idea may reveal a workflow problem. An integration may need
+          stronger requirements. A project plan may depend on decisions that
+          have not been documented. I follow those connections while keeping
+          scope and ownership clear.
         </p>
         <ul class="value-list">
           <li>Focused discovery and current-state review</li>
@@ -61,5 +61,8 @@ import { services } from '../data/services';
     </div>
   </section>
 
-  <CallToAction title="Start with the problem—not a predetermined tool." />
+  <CallToAction
+    title="Have a project or idea that needs more structure?"
+    description="I’m open to select freelance work, technical collaboration, and conversations about practical software projects."
+  />
 </BaseLayout>

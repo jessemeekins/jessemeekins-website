@@ -20,27 +20,32 @@ interface Props {
 
 const { project } = Astro.props;
 const requirements = project.requirements ?? [
-  'Confirm the primary user, operating context, and success criteria.',
+  'Clarify who the project is for and what useful progress would look like.',
   'Define the essential information and system states.',
-  'Keep the experience usable across common device sizes.',
-  'Document assumptions that require validation before production use.',
+  'Keep the experience understandable across common device sizes.',
+  'Document assumptions that still need real-world validation.',
 ];
 const responsibilities = project.responsibilities ?? [project.role];
 const workflow = project.workflow ?? [
-  'Discover the current state',
-  'Define the required behavior',
-  'Build and review the solution',
-  'Document decisions and next steps',
+  'Understand the current state',
+  'Organize the required behavior',
+  'Build and review the working concept',
+  'Document decisions and open questions',
 ];
 const testing = project.testing ?? [
-  'Review critical user paths and boundary conditions.',
-  'Check responsive behavior, accessibility, and content clarity.',
-  'Validate system assumptions with relevant stakeholders before production use.',
+  'My testing plan covers critical paths and boundary conditions.',
+  'I check responsive behavior, accessibility, and content clarity.',
+  'Real-world system assumptions still need validation before deployment.',
 ];
 const lessons = project.lessons ?? [
-  'Solve for the operating need before selecting complexity.',
-  'Make system states and assumptions visible.',
-  'Treat validation as part of delivery, not a final ceremony.',
+  'I get better results when I define the practical need before adding complexity.',
+  'Visible system states and assumptions make the work easier to evaluate.',
+  'Feedback belongs throughout the project, not only at the end.',
+];
+const nextSteps = project.nextSteps ?? [
+  'Replace assumptions with feedback from the people closest to the work.',
+  'Refine the highest-value workflow before expanding the feature set.',
+  'Document the next build decision and the evidence behind it.',
 ];
 ---
 
@@ -53,7 +58,7 @@ const lessons = project.lessons ?? [
     <header class="case-hero">
       <div class="container">
         <div class="case-hero__meta">
-          <a class="text-link" href="/projects/">← All projects</a>
+          <a class="text-link" href="/projects/">← All selected work</a>
           <StatusBadge status={project.status} />
         </div>
         <h1>{project.title}</h1>
@@ -72,58 +77,62 @@ const lessons = project.lessons ?? [
     </header>
 
     <div class="container case-study">
-      <CaseStudySection number="01" title="Overview">
+      <CaseStudySection number="01" title="The idea">
         <p>{project.shortDescription}</p>
         <p>
-          This portfolio entry describes the current project direction without
-          claiming unverified production adoption, commercial results, or client
-          relationships.
+          I use this project story to document the thinking, decisions, and
+          current state of the work. The status above distinguishes an active
+          build or working concept from a finished product.
         </p>
       </CaseStudySection>
 
-      <CaseStudySection number="02" title="Problem">
+      <CaseStudySection number="02" title="The problem">
         <p>{project.problem}</p>
       </CaseStudySection>
 
-      <CaseStudySection number="03" title="Requirements">
+      <CaseStudySection number="03" title="What I wanted to improve">
         <ul>{requirements.map((requirement) => <li>{requirement}</li>)}</ul>
       </CaseStudySection>
 
-      <CaseStudySection number="04" title="Role & responsibilities">
+      <CaseStudySection number="04" title="My role">
         <ul>
           {responsibilities.map((responsibility) => <li>{responsibility}</li>)}
         </ul>
       </CaseStudySection>
 
-      <CaseStudySection number="05" title="Solution approach">
+      <CaseStudySection number="05" title="How I approached it">
         <p>{project.approach}</p>
       </CaseStudySection>
 
-      <CaseStudySection number="06" title="Architecture & workflow">
+      <CaseStudySection number="06" title="Architecture and workflow">
         <ol class="workflow-list">{workflow.map((step) => <li>{step}</li>)}</ol>
       </CaseStudySection>
 
-      <CaseStudySection number="07" title="Major capabilities">
+      <CaseStudySection number="07" title="What I built">
         <ul>
           {project.capabilities.map((capability) => <li>{capability}</li>)}
         </ul>
       </CaseStudySection>
 
-      <CaseStudySection number="08" title="Quality & testing">
+      <CaseStudySection number="08" title="Testing and quality">
         <ul>{testing.map((item) => <li>{item}</li>)}</ul>
       </CaseStudySection>
 
-      <CaseStudySection number="09" title="Results">
+      <CaseStudySection number="09" title="Current status">
         <p>{project.outcome}</p>
       </CaseStudySection>
 
-      <CaseStudySection number="10" title="Lessons learned">
+      <CaseStudySection number="10" title="What I learned">
         <ul>{lessons.map((lesson) => <li>{lesson}</li>)}</ul>
+      </CaseStudySection>
+
+      <CaseStudySection number="11" title="What comes next">
+        <ul>{nextSteps.map((step) => <li>{step}</li>)}</ul>
       </CaseStudySection>
 
       {
         (project.repositoryUrl || project.liveUrl) && (
-          <CaseStudySection number="11" title="Links">
+          <CaseStudySection number="12" title="Links">
             <div class="button-group">
               {project.repositoryUrl && (
                 <LinkButton href={project.repositoryUrl}>
@@ -142,7 +151,5 @@ const lessons = project.lessons ?? [
     </div>
   </article>
 
-  <CallToAction
-    title="Need help turning an operational problem into a workable system?"
-  />
+  <CallToAction title="Interested in this project or the thinking behind it?" />
 </BaseLayout>

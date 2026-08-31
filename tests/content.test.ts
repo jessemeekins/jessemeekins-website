@@ -45,6 +45,33 @@ describe('portfolio content', () => {
     expect(siteConfig.social).toEqual([]);
   });
 
+  it('uses personal public navigation labels', () => {
+    expect(siteConfig.navigation.map((item) => item.label)).toContain(
+      'What I Do',
+    );
+    expect(siteConfig.navigation.map((item) => item.label)).toContain(
+      'Selected Work',
+    );
+  });
+
+  it('avoids agency-style phrases in centralized public content', () => {
+    const content = JSON.stringify({
+      siteConfig,
+      services,
+      projects,
+    }).toLowerCase();
+    for (const phrase of [
+      'our team',
+      'our firm',
+      'client success',
+      'enterprise solutions',
+      'delivery excellence',
+      'operational transformation',
+    ]) {
+      expect(content).not.toContain(phrase);
+    }
+  });
+
   it('uses the production canonical origin', () => {
     expect(siteConfig.siteUrl).toBe('https://jessemeekins.com');
   });

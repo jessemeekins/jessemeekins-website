@@ -1,7 +1,7 @@
 export type ProjectCategory =
   'Applications' | 'AI & Analytics' | 'Operations' | 'Integration';
 export type ProjectStatus =
-  'Case study' | 'In development' | 'Concept validation';
+  'Portfolio project' | 'In development' | 'Prototype' | 'Working concept';
 
 export interface Project {
   slug: string;
@@ -24,6 +24,7 @@ export interface Project {
   workflow?: string[];
   testing?: string[];
   lessons?: string[];
+  nextSteps?: string[];
 }
 
 export const projects: Project[] = [
@@ -31,27 +32,27 @@ export const projects: Project[] = [
     slug: 'tee-time-booking-application',
     title: 'Tee Time Booking Application',
     shortDescription:
-      'A scheduling concept focused on making tee-time discovery and reservation workflows easier to understand and manage.',
+      'I designed this booking application concept to make tee-time discovery and reservation states easier to understand.',
     category: 'Applications',
-    status: 'Case study',
-    role: 'Product definition, systems analysis, and development',
+    status: 'Portfolio project',
+    role: 'I shaped the product requirements, system model, and interface direction.',
     technologies: [
       'TypeScript',
       'Web application architecture',
       'Responsive UI',
     ],
     problem:
-      'Booking workflows involve availability, time windows, party size, and confirmation states. Without a clear model, customers and operators can lose confidence in what is available and what has been reserved.',
+      'Booking workflows combine availability, time windows, party size, and confirmation states. Without a clear model, people can lose confidence in what is available and what has been reserved.',
     approach:
-      'Frame the experience around a small set of predictable decisions, define the reservation state model first, and keep availability visible throughout the flow.',
+      'I framed the experience around a small set of predictable decisions, defined the reservation state model first, and kept availability visible throughout the flow.',
     capabilities: [
       'Availability discovery by date and time',
       'Party-size and reservation detail capture',
       'Clear booking-state feedback',
-      'Responsive customer and operator views',
+      'Responsive player and administrator views',
     ],
     outcome:
-      'The case study establishes a reusable product and system model for a booking experience. Production usage and measured outcomes have not yet been documented.',
+      'This remains a portfolio project that documents the booking model and core interface direction. It is not presented as a deployed commercial product.',
     featured: true,
     visual: 'schedule',
     requirements: [
@@ -61,10 +62,10 @@ export const projects: Project[] = [
       'Keep implementation choices adaptable to future scheduling rules.',
     ],
     responsibilities: [
-      'Defined the core user journey and system boundaries.',
-      'Converted booking rules into interface and data requirements.',
-      'Structured reusable components and responsive interaction states.',
-      'Documented assumptions that require stakeholder validation.',
+      'I defined the core user journey and system boundaries.',
+      'I converted booking rules into interface and data requirements.',
+      'I structured reusable components and responsive interaction states.',
+      'I documented assumptions that still need real-world validation.',
     ],
     workflow: [
       'Select date and party needs',
@@ -83,15 +84,20 @@ export const projects: Project[] = [
       'A concise flow still needs explicit recovery and confirmation paths.',
       'Operational rules should be verified before they become application logic.',
     ],
+    nextSteps: [
+      'Validate scheduling rules with people who manage tee-time inventory.',
+      'Build out error recovery and administrator workflows.',
+      'Decide whether the project should move from portfolio study to deployable prototype.',
+    ],
   },
   {
     slug: 'puttlab-ai',
     title: 'PuttLab AI',
     shortDescription:
-      'An exploratory golf-performance concept that organizes practice observations into useful feedback and next actions.',
+      'I’m exploring a golf-practice concept that turns session observations into clearer feedback and useful next steps.',
     category: 'AI & Analytics',
-    status: 'Concept validation',
-    role: 'Product strategy, workflow design, and prototyping',
+    status: 'Working concept',
+    role: 'I’m defining the product idea, feedback workflow, and prototype direction.',
     technologies: [
       'AI-assisted analysis',
       'Data visualization',
@@ -100,7 +106,7 @@ export const projects: Project[] = [
     problem:
       'Practice data is only valuable when a player can understand what changed and what to work on next.',
     approach:
-      'Start with the coaching decision, define the minimum useful inputs, and present recommendations with visible context rather than opaque certainty.',
+      'I’m starting with the coaching decision, defining the minimum useful inputs, and presenting recommendations with visible context rather than opaque certainty.',
     capabilities: [
       'Session capture',
       'Pattern summaries',
@@ -108,23 +114,28 @@ export const projects: Project[] = [
       'Progress review',
     ],
     outcome:
-      'The concept demonstrates a responsible feedback workflow. Model accuracy and field results remain subjects for future validation.',
+      'This is a working concept. The feedback workflow is taking shape, while model accuracy and real practice results still need validation.',
     featured: true,
     visual: 'intelligence',
+    nextSteps: [
+      'Define a small, testable session-data model.',
+      'Prototype the feedback and recommendation views.',
+      'Evaluate whether the concept is genuinely useful during practice.',
+    ],
   },
   {
     slug: 'league-manager-v3',
     title: 'League Manager V3',
     shortDescription:
-      'A structured management system concept for organizing league schedules, participants, standings, and administrative work.',
+      'I’m developing a management application for league schedules, participants, standings, and recurring administrative work.',
     category: 'Operations',
     status: 'In development',
-    role: 'Systems analysis, application architecture, and development',
+    role: 'I’m handling the systems analysis, application architecture, and development.',
     technologies: ['TypeScript', 'Relational data modeling', 'Workflow design'],
     problem:
       'League administration combines recurring schedules, changing rosters, results, and communication across many participants.',
     approach:
-      'Model the operating rules explicitly, separate administrative work from participant views, and build around auditable state changes.',
+      'I’m modeling the operating rules explicitly, separating administrative work from participant views, and building around visible state changes.',
     capabilities: [
       'Roster management',
       'Schedule coordination',
@@ -132,18 +143,23 @@ export const projects: Project[] = [
       'Administrative controls',
     ],
     outcome:
-      'The current work defines the core management model and priority workflows; production claims are intentionally deferred.',
+      'The application is in active development. The core management model and priority workflows are defined, but it is not presented as a finished production system.',
     featured: true,
     visual: 'league',
+    nextSteps: [
+      'Complete the highest-priority administrative workflows.',
+      'Test schedule and standings rules against edge cases.',
+      'Prepare a controlled deployment plan when the core workflow is stable.',
+    ],
   },
   {
     slug: 'technology-integration-services',
     title: 'Technology Integration Services',
     shortDescription:
-      'A portfolio case study for evaluating operational needs and connecting systems, devices, and support processes.',
+      'I use this portfolio project to show how I assess operational needs and plan connections between systems, devices, and support processes.',
     category: 'Integration',
-    status: 'Case study',
-    role: 'Discovery, requirements, implementation planning, and documentation',
+    status: 'Portfolio project',
+    role: 'I focus on discovery, requirements, implementation planning, and documentation.',
     technologies: [
       'Systems integration',
       'Process mapping',
@@ -152,7 +168,7 @@ export const projects: Project[] = [
     problem:
       'Technology changes can add complexity when ownership, interfaces, support expectations, and operating procedures are unclear.',
     approach:
-      'Map the current environment, make dependencies visible, define acceptance criteria, and plan implementation around service continuity.',
+      'I map the current environment, make dependencies visible, define acceptance criteria, and plan implementation around continuity of work.',
     capabilities: [
       'Current-state assessment',
       'Integration mapping',
@@ -160,9 +176,14 @@ export const projects: Project[] = [
       'Support documentation',
     ],
     outcome:
-      'The case study documents a repeatable integration method without naming clients or implying unverified deployments.',
+      'This is a portfolio narrative of my integration approach. It does not identify clients or claim an unverified deployment.',
     featured: false,
     visual: 'integration',
+    nextSteps: [
+      'Replace the general narrative with an approved, non-sensitive example when available.',
+      'Add a verified integration diagram or project artifact.',
+      'Document lessons from a completed implementation without exposing private details.',
+    ],
   },
 ];
 
