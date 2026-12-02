@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getBlogPosts } from '../../lib/blog-content';
+
+export const getStaticPaths = (async () =>
+  (await getBlogPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))) satisfies GetStaticPaths;
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<ArticleLayout post={post}><Content /></ArticleLayout>

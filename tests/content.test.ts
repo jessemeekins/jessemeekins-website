@@ -74,7 +74,7 @@ describe('portfolio content', () => {
 
   it('uses personal public navigation labels', () => {
     expect(siteConfig.navigation.map((item) => item.label)).toContain(
-      'What I Do',
+      'Writing',
     );
     expect(siteConfig.navigation.map((item) => item.label)).toContain(
       'Selected Work',

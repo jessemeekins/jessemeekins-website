@@ -5,6 +5,8 @@ const root = new URL('../', import.meta.url).pathname;
 const dist = join(root, 'dist');
 const requiredRoutes = [
   'index.html',
+  'blog/index.html',
+  'rss.xml',
   'about/index.html',
   'services/index.html',
   'projects/index.html',

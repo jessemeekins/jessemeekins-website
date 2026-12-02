@@ -50,13 +50,12 @@ const isCurrent = (href: string) =>
     <nav class="container" aria-label="Mobile navigation">
       <ul>
         {
-          siteConfig.navigation.map((item, index) => (
+          siteConfig.navigation.map((item) => (
             <li>
               <a
                 href={item.href}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
-                <span aria-hidden="true">0{index + 1}</span>
                 {item.label}
               </a>
             </li>

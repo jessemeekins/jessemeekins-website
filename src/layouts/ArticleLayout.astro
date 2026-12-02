@@ -1,0 +1,125 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { siteConfig } from '../config/site';
+import {
+  categorySlug,
+  formatPostDate,
+  isPublished,
+  readingMinutes,
+} from '../lib/blog';
+import { getBlogPosts } from '../lib/blog-content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { data } = post;
+const preview = !isPublished(data);
+const related = (await getBlogPosts())
+  .filter(
+    (entry) => entry.id !== post.id && entry.data.category === data.category,
+  )
+  .slice(0, 2);
+const articleSchema = preview
+  ? undefined
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: data.title,
+      description: data.description,
+      datePublished: data.pubDate!.toISOString(),
+      dateModified: (data.updatedDate ?? data.pubDate)!.toISOString(),
+      author: {
+        '@type': 'Person',
+        name: siteConfig.name,
+        url: `${siteConfig.siteUrl}/about/`,
+      },
+      mainEntityOfPage: `${siteConfig.siteUrl}/blog/${post.id}/`,
+      image: data.image
+        ? new URL(data.image, siteConfig.siteUrl).href
+        : undefined,
+    };
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.image}
+  imageAlt={data.imageAlt}
+  type="article"
+  noindex={preview}
+  structuredData={articleSchema}
+>
+  <article class="article-shell">
+    <header class="article-header">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/blog/">Writing</a><span aria-hidden="true">/</span><a
+          href={`/blog/category/${categorySlug(data.category)}/`}
+          >{data.category}</a
+        >
+      </nav>
+      {
+        preview && (
+          <p class="draft-label">
+            {data.sample
+              ? 'Sample draft · layout preview'
+              : 'Unpublished preview'}
+          </p>
+        )
+      }
+      <h1>{data.title}</h1>
+      <p class="article-deck">{data.description}</p>
+      <div class="article-byline">
+        <a href="/about/">{siteConfig.name}</a>
+        {
+          !preview && (
+            <time datetime={data.pubDate!.toISOString()}>
+              {formatPostDate(data.pubDate!)}
+            </time>
+          )
+        }
+        <span>{readingMinutes(post.body)} min read</span>
+      </div>
+      {
+        data.updatedDate && !preview && (
+          <p class="article-updated">
+            Updated {formatPostDate(data.updatedDate)}
+          </p>
+        )
+      }
+    </header>
+    {
+      data.image && (
+        <figure class="article-image">
+          <img src={data.image} alt={data.imageAlt} width="1200" height="675" />
+        </figure>
+      )
+    }
+    <div class="article-prose"><slot /></div>
+    <footer class="article-footer">
+      <p>Thanks for reading.</p><p>
+        Have a thought or a story of your own? <a href="/contact/"
+          >Get in touch.</a
+        >
+      </p>
+      <a class="editorial-link" href="/blog/">Browse all writing</a>
+    </footer>
+  </article>
+  {
+    related.length > 0 && (
+      <aside class="related-writing container" aria-labelledby="related-title">
+        <>
+          <h2 id="related-title">More on {data.category.toLowerCase()}</h2>
+          <ul>
+            {related.map((entry) => (
+              <li>
+                <a href={`/blog/${entry.id}/`}>{entry.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      </aside>
+    )
+  }
+</BaseLayout>

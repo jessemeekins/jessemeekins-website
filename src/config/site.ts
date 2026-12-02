@@ -53,11 +53,11 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'Jesse Meekins',
   shortName: 'JM',
-  title: 'Project Manager, Systems Analyst, and Developer',
+  title: 'Writing on Golf, Fire Service, Technology & Life',
   description:
-    'The personal portfolio of Jesse Meekins, featuring software projects, systems thinking, project management, and ongoing product ideas.',
+    'Essays and observations by Jesse Meekins on golf, fire service, technology, and everyday life.',
   biography:
-    'I combine project management, systems analysis, operational leadership, and hands-on software development to build practical tools and explore useful product ideas.',
+    'I’m Jesse Meekins, a firefighter, golfer, and developer writing about the things I’m learning along the way.',
   siteUrl: 'https://jessemeekins.com',
   location: '',
   contactFormEndpoint: 'https://formspree.io/f/mkjnjnpz',
@@ -67,20 +67,19 @@ export const siteConfig: SiteConfig = {
   social: [{ label: 'GitHub', href: 'https://github.com/jessemeekins' }],
   navigation: [
     { label: 'Home', href: '/' },
+    { label: 'Writing', href: '/blog/' },
     { label: 'About', href: '/about/' },
-    { label: 'What I Do', href: '/services/' },
     { label: 'Selected Work', href: '/projects/' },
-    { label: 'Résumé', href: '/resume/' },
     { label: 'Contact', href: '/contact/' },
   ],
   copy: {
     home: {
-      eyebrow: 'Independent projects and freelance work',
-      headingLead: 'I turn practical ideas into',
-      headingEmphasis: 'organized, useful software.',
+      eyebrow: 'Golf. Fire service. Technology. Life.',
+      headingLead: 'A few things worth',
+      headingEmphasis: 'writing about.',
       introduction:
-        'I’m Jesse Meekins—a project manager and developer building applications, exploring product ideas, and documenting the work behind them.',
-      primaryAction: 'View selected work',
+        'I’m Jesse Meekins. A firefighter, golfer, and developer making a little more room for writing. This is where I share what I’m learning along the way.',
+      primaryAction: 'Explore the writing',
       secondaryAction: 'About me',
     },
     cta: {
