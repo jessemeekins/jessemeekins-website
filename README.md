@@ -1,6 +1,6 @@
 # JesseMeekins.com
 
-A fast, accessible, content-driven personal portfolio for Jesse Meekins. The site presents independent projects, developing product ideas, project-management work, systems thinking, and hands-on software development without relying on a database, CMS, tracking, or a client-side application framework.
+A fast, accessible personal writing site and project portfolio for Jesse Meekins. The site presents independent projects, developing product ideas, project-management work, systems thinking, and hands-on software development without relying on a database, CMS, tracking, or a client-side application framework.
 
 The architecture is deliberately reusable: identity, navigation, contact details, focus areas, projects, résumé content, core homepage and CTA copy, theme values, SEO defaults, and feature flags are centralized instead of embedded throughout page components.
 
@@ -62,6 +62,12 @@ scripts/           Production-output verification
 tests/             Content-model tests
 ```
 
+## Blog publishing
+
+See [docs/BLOG-PUBLISHING.md](docs/BLOG-PUBLISHING.md) for the Word-to-Markdown workflow, previews, publishing, images, and launch checklist. Articles live in `src/content/blog/`. Drafts and sample outlines appear only in development and are excluded from production pages, RSS, and the sitemap.
+
+Run `npm run verify:blog` after `npm run validate` to exercise publishing with temporary fixture articles.
+
 ## Editing content
 
 Start with these files:
@@ -74,7 +80,7 @@ Start with these files:
 
 Optional fields are hidden when empty. Do not add placeholder URLs or a résumé path until the matching public asset exists.
 
-The public labels **What I Do** and **Selected Work** intentionally keep the existing `/services/` and `/projects/` routes. Project status labels should distinguish portfolio projects, prototypes, working concepts, and active development from deployed products.
+The primary navigation includes **Writing** and **Selected Work**. **What I Do** and **Résumé** remain in the footer, with the existing `/services/`, `/resume/`, and `/projects/` routes retained. Project status labels should distinguish portfolio projects, prototypes, working concepts, and active development from deployed products.
 
 See [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md) for the full content workflow and [docs/CONTENT-TODO.md](docs/CONTENT-TODO.md) for details that still require Jesse’s confirmation.
 

@@ -1,0 +1,75 @@
+---
+import type { BlogCategory } from '../lib/blog';
+import { categorySlug } from '../lib/blog';
+import { getBlogPosts } from '../lib/blog-content';
+import BlogCard from './BlogCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  category?: BlogCategory;
+}
+const { category } = Astro.props;
+const allPosts = await getBlogPosts();
+const categories = [...new Set(allPosts.map((post) => post.data.category))];
+const posts = category
+  ? allPosts.filter((post) => post.data.category === category)
+  : allPosts;
+---
+
+<BaseLayout
+  title={category ? `${category} writing` : 'Writing'}
+  description={category
+    ? `Essays and observations on ${category.toLowerCase()} by Jesse Meekins.`
+    : 'Essays and observations on golf, fire service, technology, and everyday life by Jesse Meekins.'}
+>
+  <section class="writing-header container">
+    <p class="eyebrow">The journal</p>
+    <h1>{category ?? 'Writing.'}</h1>
+    <p class="writing-header__intro">
+      {
+        category
+          ? `A collection of thoughts on ${category.toLowerCase()}.`
+          : 'Things I’m learning, experiences worth sharing, and questions I keep coming back to.'
+      }
+    </p>
+  </section>
+  <section class="writing-section container" aria-label="Articles">
+    <nav class="writing-categories" aria-label="Writing categories">
+      <a href="/blog/" aria-current={!category ? 'page' : undefined}
+        >All writing</a
+      >
+      {
+        categories.map((item) => (
+          <a
+            href={`/blog/category/${categorySlug(item)}/`}
+            aria-current={item === category ? 'page' : undefined}
+          >
+            {item}
+          </a>
+        ))
+      }
+    </nav>
+    {
+      posts.length > 0 ? (
+        <div class="blog-grid">
+          {posts.map((post) => (
+            <BlogCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="writing-empty">
+          <>
+            <h2>The first essays are on the way.</h2>
+            <p>
+              I’m starting with golf, with room for fire service, technology,
+              and life along the way.
+            </p>
+            <a class="editorial-link" href="/about/">
+              A little about me
+            </a>
+          </>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

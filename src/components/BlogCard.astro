@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import {
+  categorySlug,
+  formatPostDate,
+  isPublished,
+  readingMinutes,
+} from '../lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+const { data } = post;
+const preview = !isPublished(data);
+---
+
+<article class:list={['blog-card', { 'blog-card--featured': featured }]}>
+  <div class="blog-card__meta">
+    <a href={`/blog/category/${categorySlug(data.category)}/`}
+      >{data.category}</a
+    >
+    {
+      preview ? (
+        <span class="draft-label">
+          {data.sample ? 'Sample draft' : 'Unpublished preview'}
+        </span>
+      ) : (
+        <time datetime={data.pubDate!.toISOString()}>
+          {formatPostDate(data.pubDate!)}
+        </time>
+      )
+    }
+  </div>
+  {
+    data.image && (
+      <img
+        class="blog-card__image"
+        src={data.image}
+        alt={data.imageAlt}
+        loading="lazy"
+        width="1200"
+        height="675"
+      />
+    )
+  }
+  <h2><a href={`/blog/${post.id}/`}>{data.title}</a></h2>
+  <p>{data.description}</p>
+  <div class="blog-card__bottom">
+    <a class="editorial-link" href={`/blog/${post.id}/`}
+      >{preview ? 'Preview draft' : 'Read the essay'}<span
+        class="visually-hidden">: {data.title}</span
+      ></a
+    >
+    <span>{readingMinutes(post.body)} min read</span>
+  </div>
+</article>

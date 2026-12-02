@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import SkipLink from '../components/SkipLink.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
+import '../styles/blog.css';
 
 interface Props {
   title?: string;
@@ -11,6 +12,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -19,6 +22,8 @@ const {
   image = siteConfig.seo.defaultImage,
   imageAlt = siteConfig.seo.imageAlt,
   type = 'website',
+  noindex = false,
+  structuredData,
 } = Astro.props;
 const pageTitle = title
   ? `${title} | ${siteConfig.name}`
@@ -32,7 +37,6 @@ const personSchema = {
   '@type': 'Person',
   name: siteConfig.name,
   url: siteConfig.siteUrl,
-  jobTitle: siteConfig.title,
   description: siteConfig.biography,
   sameAs: siteConfig.social.map((link) => link.href),
 };
@@ -45,7 +49,27 @@ const personSchema = {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#09131e" />
+    {
+      (noindex || import.meta.env.DEV) && (
+        <meta name="robots" content="noindex, nofollow" />
+      )
+    }
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteConfig.name} — Writing`}
+      href="/rss.xml"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f172a"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -80,6 +104,15 @@ const personSchema = {
       type="application/ld+json"
       set:html={JSON.stringify(personSchema)}
     />
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('theme');
@@ -94,6 +127,21 @@ const personSchema = {
   <body id="top">
     <SkipLink />
     <Header />
+    {
+      import.meta.env.DEV && (
+        <div class="preview-notice">
+          <div class="container">
+            <>
+              <strong>Editorial preview</strong>
+              <span>
+                Sample articles and unpublished drafts appear here only. They
+                are excluded from the production build.
+              </span>
+            </>
+          </div>
+        </div>
+      )
+    }
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

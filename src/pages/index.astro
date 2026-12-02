@@ -1,108 +1,110 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import CallToAction from '../components/CallToAction.astro';
-import LinkButton from '../components/LinkButton.astro';
-import { services } from '../data/services';
-import { projects } from '../data/projects';
+import BlogCard from '../components/BlogCard.astro';
+import { getBlogPosts } from '../lib/blog-content';
+import { siteConfig } from '../config/site';
 
-const featuredProjects = projects
-  .filter((project) => project.featured)
-  .slice(0, 3);
-const process = [
-  {
-    title: 'Understand the problem',
-    text: 'I start with the people, constraints, and decisions behind the idea.',
-  },
-  {
-    title: 'Organize the requirements',
-    text: 'I turn what I learn into clear priorities, system behavior, and open questions.',
-  },
-  {
-    title: 'Build carefully',
-    text: 'I choose a practical approach and build in small, understandable pieces.',
-  },
-  {
-    title: 'Test what matters',
-    text: 'I check the important paths, edge cases, accessibility, and assumptions behind the work.',
-  },
-  {
-    title: 'Improve through feedback',
-    text: 'I document what I learn and use real feedback to decide what comes next.',
-  },
-];
+const posts = await getBlogPosts();
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
+const { home } = siteConfig.copy;
 ---
 
 <BaseLayout>
-  <Hero />
-
-  <section
-    class="section section--surface"
-    aria-labelledby="capabilities-title"
-  >
-    <div class="container">
-      <SectionHeading
-        id="capabilities-title"
-        eyebrow="Areas of Focus"
-        title="The parts of the work I keep coming back to."
-        description="I work across planning, requirements, software, integration, workflows, and documentation—usually wherever an idea needs more structure before it can become useful."
-      />
-      <div class="service-grid">
-        {
-          services
-            .slice(0, 6)
-            .map((service) => <ServiceCard service={service} />)
-        }
-      </div>
-      <div class="button-group">
-        <LinkButton href="/services/" variant="text">See what I do</LinkButton>
-      </div>
+  <section class="journal-hero container" aria-labelledby="home-title">
+    <div>
+      <p class="eyebrow">{home.eyebrow}</p>
+      <h1 id="home-title">
+        {home.headingLead}<br /><em>{home.headingEmphasis}</em>
+      </h1>
+    </div>
+    <div class="journal-hero__intro">
+      <p>{home.introduction}</p>
+      <a class="editorial-link" href="/about/">A little about me</a>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="projects-title">
-    <div class="container">
-      <SectionHeading
-        id="projects-title"
-        eyebrow="Selected Work"
-        title="Applications, experiments, and ideas in progress."
-        description="These are projects I’ve designed, managed, built, or am actively developing. Each one is labeled honestly so a working concept does not read like a finished commercial product."
-      />
-      <div class="project-grid">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+  <section class="journal-writing container" aria-labelledby="writing-title">
+    <div class="journal-section-heading">
+      <h2 id="writing-title">From the journal</h2>
+      <a class="editorial-link" href="/blog/">All writing</a>
+    </div>
+    {
+      featured ? (
+        <div class="journal-feature">
+          <>
+            <BlogCard post={featured} featured />
+            <aside class="journal-note">
+              <>
+                <p class="eyebrow">A place to begin</p>
+                <h2>
+                  Stay curious.
+                  <br />
+                  Pay attention.
+                </h2>
+                <p>
+                  The golf course, the firehouse, a project taking shape.
+                  There’s usually something worth thinking about.
+                </p>
+                <a class="editorial-link" href="/blog/">
+                  Explore the writing
+                </a>
+              </>
+            </aside>
+          </>
+        </div>
+      ) : (
+        <div class="writing-empty">
+          <>
+            <p class="eyebrow">Coming soon</p>
+            <h2>The first essays are taking shape.</h2>
+            <p>
+              I’m starting with golf: chasing better scores, walking the course,
+              and the things that make the game worth coming back to.
+            </p>
+            <a class="editorial-link" href="/about/">
+              Meet the person behind the writing
+            </a>
+          </>
+        </div>
+      )
+    }
+    {
+      recent.length > 0 && (
+        <div class="journal-recent">
+          <>
+            <h2 class="journal-subheading">Also in the notebook</h2>
+            <div class="blog-grid">
+              {recent.map((post) => (
+                <BlogCard post={post} />
+              ))}
+            </div>
+          </>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="journal-about" aria-labelledby="about-title">
+    <div class="container journal-about__grid">
+      <div>
+        <p class="eyebrow">Behind the words</p><h2 id="about-title">
+          A few interests.<br />One place for them.
+        </h2>
       </div>
-      <div class="button-group">
-        <LinkButton href="/projects/" variant="secondary"
-          >View all selected work</LinkButton
-        >
+      <div>
+        <p>
+          I’ve spent years working in the fire service, building software, and
+          trying to play better golf. Writing gives me a place to think through
+          those experiences and share the parts that might mean something to
+          someone else.
+        </p><div class="journal-links">
+          <a class="editorial-link" href="/about/">More about me</a><a
+            class="editorial-link"
+            href="/projects/">What I’m building</a
+          >
+        </div>
       </div>
     </div>
   </section>
-
-  <section class="section section--surface" aria-labelledby="process-title">
-    <div class="container">
-      <SectionHeading
-        id="process-title"
-        eyebrow="How I Work"
-        title="A practical path from rough idea to useful result."
-        description="I keep the process straightforward, make decisions visible, and stay connected to the reason the project exists."
-      />
-      <div class="process-grid">
-        {
-          process.map((step, index) => (
-            <article class="process-step">
-              <span class="process-step__number">0{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <CallToAction />
 </BaseLayout>

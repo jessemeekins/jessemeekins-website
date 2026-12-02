@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { getBlogPosts } from '../../../lib/blog-content';
+import { categorySlug } from '../../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getBlogPosts();
+  return [...new Set(posts.map((post) => post.data.category))].map(
+    (category) => ({
+      params: { category: categorySlug(category) },
+      props: { category },
+    }),
+  );
+}) satisfies GetStaticPaths;
+const { category } = Astro.props;
+---
+
+<BlogIndex category={category} />

@@ -16,7 +16,7 @@ import SocialLinks from './SocialLinks.astro';
         >
         <span class="brand__name">{siteConfig.name}</span>
       </a>
-      <p>A personal portfolio of projects, systems, and ongoing work.</p>
+      <p>Writing on golf, fire service, technology, and life.</p>
     </div>
     <nav aria-label="Footer navigation">
       <ul class="footer-nav">
@@ -27,10 +27,13 @@ import SocialLinks from './SocialLinks.astro';
             </li>
           ))
         }
+        <li><a href="/services/">What I Do</a></li>
+        <li><a href="/resume/">Résumé</a></li>
       </ul>
     </nav>
     <div class="site-footer__contact">
       <SocialLinks links={siteConfig.social} />
+      <a href="/rss.xml">Follow via RSS</a>
     </div>
   </div>
   <div class="container site-footer__base">
@@ -38,6 +41,6 @@ import SocialLinks from './SocialLinks.astro';
       © {new Date().getFullYear()}
       {siteConfig.name}. {siteConfig.copy.footer}
     </p>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#top">Back to top</a>
   </div>
 </footer>

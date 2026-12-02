@@ -46,35 +46,36 @@
 @layer tokens {
   :root {
     color-scheme: light;
-    --navy-950: #07111b;
-    --navy-900: #0b1825;
-    --navy-800: #132538;
-    --navy-700: #1e354a;
-    --warm-50: #f8f5ee;
-    --warm-100: #f0ece2;
-    --warm-200: #e2dccf;
-    --slate-400: #83909b;
-    --slate-500: #63717d;
-    --slate-700: #354653;
-    --gold-400: #d8a84e;
-    --gold-500: #b98024;
-    --gold-600: #94651a;
-    --bg: var(--warm-50);
-    --surface: #fffdf8;
+    --ink-950: #0f172a;
+    --ink-900: #17243a;
+    --ink-800: #22334d;
+    --ink-700: #334766;
+    --paper-50: #ffffff;
+    --paper-100: #f5f7fb;
+    --paper-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-700: #334155;
+    --blue-400: #93c5fd;
+    --blue-500: #2563eb;
+    --blue-600: #1d4ed8;
+    --bg: #ffffff;
+    --surface: #f5f7fb;
     --surface-strong: #ffffff;
-    --text: #17232d;
-    --text-muted: #5a6873;
-    --line: rgba(20, 36, 50, 0.16);
-    --line-strong: rgba(20, 36, 50, 0.3);
-    --accent: var(--gold-500);
-    --accent-contrast: #17120a;
-    --header: rgba(248, 245, 238, 0.88);
-    --shadow: 0 24px 70px rgba(31, 39, 45, 0.1);
-    --radius-sm: 0.35rem;
-    --radius-md: 0.75rem;
+    --text: #1e293b;
+    --text-muted: #526178;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --accent-contrast: #ffffff;
+    --accent-soft: #eff6ff;
+    --header: rgba(255, 255, 255, 0.96);
+    --shadow: 0 16px 48px rgba(30, 41, 59, 0.06);
+    --radius-sm: 0.5rem;
+    --radius-md: 0.85rem;
     --radius-lg: 1.1rem;
-    --container: 76rem;
-    --space-section: clamp(5rem, 9vw, 9rem);
+    --container: 72rem;
+    --space-section: clamp(4rem, 7vw, 6rem);
     --font-sans:
       Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI',
       sans-serif;
@@ -83,17 +84,18 @@
 
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --bg: var(--navy-950);
-    --surface: #0e1b28;
-    --surface-strong: #122333;
-    --text: #edf1f2;
-    --text-muted: #a8b3bc;
-    --line: rgba(214, 225, 232, 0.15);
-    --line-strong: rgba(214, 225, 232, 0.3);
-    --accent: var(--gold-400);
-    --accent-contrast: #18130a;
-    --header: rgba(7, 17, 27, 0.88);
-    --shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+    --bg: #0f172a;
+    --surface: #17243a;
+    --surface-strong: #1e2e47;
+    --text: #f1f5f9;
+    --text-muted: #b4c2d6;
+    --line: #2c3e58;
+    --line-strong: #4b6180;
+    --accent: #93c5fd;
+    --accent-contrast: #0f172a;
+    --accent-soft: #182f50;
+    --header: rgba(15, 23, 42, 0.96);
+    --shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
   }
 }
 
@@ -109,19 +111,6 @@
     transition:
       background-color 180ms ease,
       color 180ms ease;
-  }
-
-  body::before {
-    position: fixed;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 5rem 5rem;
-    content: '';
-    opacity: 0.16;
-    mask-image: linear-gradient(to bottom, black, transparent 45rem);
   }
 
   body.nav-open {
@@ -222,9 +211,9 @@
     align-items: center;
     gap: 0.8rem;
     color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
     text-decoration: none;
   }
 
@@ -232,16 +221,14 @@
     display: grid;
     width: 2.35rem;
     aspect-ratio: 1;
+    flex-shrink: 0;
     place-items: center;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-size: 0.75rem;
-    letter-spacing: -0.06em;
-    transform: rotate(45deg);
-  }
-
-  .brand__mark::first-letter {
-    transform: rotate(-45deg);
+    border-radius: 0.7rem;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
   }
 
   .desktop-nav ul,
@@ -257,11 +244,10 @@
     position: relative;
     padding-block: 1.7rem;
     color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    letter-spacing: 0;
     text-decoration: none;
-    text-transform: uppercase;
   }
 
   .desktop-nav a::after {
@@ -366,9 +352,9 @@
     gap: 0.65rem;
     margin-bottom: 1.2rem;
     color: var(--accent);
-    font-size: 0.73rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
+    font-size: 0.875rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
@@ -740,7 +726,7 @@
     position: relative;
     min-height: 17rem;
     overflow: hidden;
-    background: var(--navy-900);
+    background: var(--ink-900);
   }
 
   .project-visual__grid {
@@ -767,7 +753,7 @@
     z-index: 1;
     width: 4rem;
     aspect-ratio: 1;
-    border: 1px solid var(--gold-400);
+    border: 1px solid var(--blue-400);
     border-radius: 50%;
     background: rgba(216, 168, 78, 0.08);
     box-shadow: 0 0 0 0.8rem rgba(216, 168, 78, 0.04);
@@ -796,7 +782,7 @@
     height: 1px;
     background: linear-gradient(
       90deg,
-      var(--gold-400),
+      var(--blue-400),
       rgba(216, 168, 78, 0.15)
     );
     transform: rotate(-11deg);
@@ -808,7 +794,7 @@
   }
   .project-visual--league .project-visual__line {
     height: 45%;
-    border: 1px solid var(--gold-400);
+    border: 1px solid var(--blue-400);
     border-top: 0;
     background: none;
     transform: none;
@@ -922,7 +908,7 @@
     padding: clamp(2rem, 6vw, 5rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--navy-900);
+    background: var(--ink-900);
     box-shadow: var(--shadow);
   }
 
@@ -1441,8 +1427,8 @@
   .site-footer {
     padding-top: 4.5rem;
     border-top: 1px solid var(--line);
-    background: var(--navy-950);
-    color: #edf1f2;
+    background: var(--surface);
+    color: var(--text);
   }
 
   .site-footer__grid {
@@ -1454,12 +1440,16 @@
 
   .site-footer .brand,
   .site-footer a {
-    color: #edf1f2;
+    color: var(--text);
+  }
+
+  .site-footer a:hover {
+    color: var(--accent);
   }
 
   .site-footer p {
     margin-top: 1rem;
-    color: #9facb6;
+    color: var(--text-muted);
     font-size: 0.85rem;
   }
 
@@ -1472,7 +1462,7 @@
   .footer-nav a,
   .social-links a,
   .site-footer__contact > a {
-    color: #b7c1c8;
+    color: var(--text-muted);
     font-size: 0.83rem;
     text-decoration: none;
   }
@@ -1489,7 +1479,7 @@
     align-items: center;
     justify-content: space-between;
     padding-block: 1.3rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--line);
   }
 
   .site-footer__base p {
@@ -1605,7 +1595,13 @@
       width: min(calc(100% - 2rem), var(--container));
     }
     .brand__name {
-      display: none;
+      font-size: 0.9375rem;
+    }
+    .site-header__inner {
+      gap: 0.75rem;
+    }
+    .brand {
+      gap: 0.65rem;
     }
     .hero {
       min-height: auto;
