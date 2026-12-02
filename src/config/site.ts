@@ -104,17 +104,17 @@ export const siteConfig: SiteConfig = {
 
 export const theme = {
   light: {
-    background: '#f7f4ed',
-    surface: '#fffdf8',
-    ink: '#15202b',
-    muted: '#5f6c78',
-    accent: '#b98224',
+    background: '#ffffff',
+    surface: '#f5f7fb',
+    ink: '#1e293b',
+    muted: '#526178',
+    accent: '#2563eb',
   },
   dark: {
-    background: '#09131e',
-    surface: '#101d29',
-    ink: '#eef2f3',
-    muted: '#a5b2bc',
-    accent: '#d6a74f',
+    background: '#0f172a',
+    surface: '#17243a',
+    ink: '#f1f5f9',
+    muted: '#b4c2d6',
+    accent: '#93c5fd',
   },
 } as const;

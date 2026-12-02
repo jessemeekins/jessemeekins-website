@@ -60,7 +60,16 @@ const personSchema = {
       title={`${siteConfig.name} — Writing`}
       href="/rss.xml"
     />
-    <meta name="theme-color" content="#09131e" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f172a"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
